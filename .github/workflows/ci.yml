@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r backend/requirements.lock pytest pytest-asyncio
-      - run: pytest -q
+      - run: python -m pytest -q
         working-directory: backend
   frontend:
     runs-on: ubuntu-latest
