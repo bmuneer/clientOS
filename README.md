@@ -87,9 +87,17 @@ Open [the local judging demo](http://localhost:8080/agent-a-thon) after starting
 
 The app displays the planning request, tool result, qualification, and resulting action. Runs make at most three token-capped model calls without automatic retries. The public demo uses an instance-level request limit and checks the shared LiteLLM budget before generation, reserving the last $5. The demo accepts only posting IDs found by the server.
 
-For Vercel, use Next.js with **frontend** as the root directory. Set `CLIENTOS_JUDGING_ONLY=true` and add `LITELLM_API_KEY` as a sensitive server-side production variable before deploying. The production root redirects to the judging demo. This demo runs on the Next.js server and needs no PostgreSQL or FastAPI deployment.
+For a standalone judging deployment on Vercel, use Next.js with **frontend** as the root directory. Set `CLIENTOS_JUDGING_ONLY=true` and add `LITELLM_API_KEY` as a sensitive server-side production variable before deploying. The production root redirects to the judging demo. This demo runs on the Next.js server and needs no PostgreSQL or FastAPI deployment.
 
 **Submission summary.** ClientOS helps a software house evaluate U.S. IT and AI sales prospects. A Sonnet research planner requests the prospect evidence tool, a Haiku qualifier checks the signal against the target market and services, and a Haiku outreach agent drafts a message for human review when there is a fit. The public demo links to employer evidence and treats hiring activity as exploratory until vendor interest is confirmed.
+
+## Split production deployment
+
+The [public application](https://clientos-agent-a-thon.vercel.app/) serves the full frontend from Vercel. Set `CLIENTOS_JUDGING_ONLY=false` and `API_INTERNAL_URL=https://tradelynks.com/clientos` in production before building. Browser requests to `/api` go through the same-origin rewrite. The live prospect workflow remains at `/agent-a-thon`.
+
+The logistics host runs a separate ClientOS API, PostgreSQL database and uploads volume under the `clientos` Compose project. Apply `compose.yaml`, `compose.production.yaml` and `compose.split.yaml` together and start the `api` service. The TLS proxy forwards `/clientos/` to `clientos-backend:8000` on the `clientos-ingress` Docker network. Reattach the proxy to this network if it is recreated. Check `/clientos/health/ready` after changes.
+
+For workspace AI drafts, store the SSI key in Vercel. Configure a separate random shared credential in the backend's `LLM_API_KEY` and Vercel's sensitive `CLIENTOS_RELAY_SECRET`. Set the backend's `LLM_MODEL=ssi-relay` and `LLM_BASE_URL=https://clientos-agent-a-thon.vercel.app/internal/drafts`. The relay applies the same budget reserve as the judging workflow.
 
 ## Validation
 

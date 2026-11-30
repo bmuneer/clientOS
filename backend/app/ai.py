@@ -39,8 +39,9 @@ class DraftRequest(StrictModel):
 
 async def call_provider(prompt: str, kind: Literal["Outreach", "Proposal"]) -> tuple[str, str]:
     litellm_key = settings.litellm_api_key.get_secret_value()
-    if litellm_key:
-        base_url, api_key = LITELLM_BASE_URL, litellm_key
+    if litellm_key or settings.llm_model == "ssi-relay":
+        base_url, api_key = ((LITELLM_BASE_URL, litellm_key) if litellm_key
+                             else (settings.llm_base_url, settings.llm_api_key))
         model, max_tokens, thinking = LITELLM_DRAFT_MODELS[kind]
         # Reserve the output allowance for draft text on these tool-free requests.
         provider_options = {"thinking": {"type": thinking}}
@@ -89,7 +90,7 @@ async def call_provider(prompt: str, kind: Literal["Outreach", "Proposal"]) -> t
 @router.post("/drafts/generate", status_code=201)
 async def generate_draft(payload: DraftRequest, request: Request, user: Actor, db: DB):
     require_role(user, "owner", "admin", "manager", "member")
-    use_litellm = bool(settings.litellm_api_key.get_secret_value())
+    use_litellm = bool(settings.litellm_api_key.get_secret_value()) or settings.llm_model == "ssi-relay"
     if not use_litellm and not (settings.llm_base_url and settings.llm_model):
         raise HTTPException(503, "No AI provider is configured. Set LITELLM_API_KEY on the API service.")
     await rate_limit(db, request, f"ai:{user.workspace_id}", limit=30, seconds=3600, per_ip=not use_litellm)

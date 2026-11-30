@@ -215,6 +215,11 @@ export default function PublicSite({ segments }: { segments: string[] }) {
   const [demoBusy, setDemoBusy] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const capabilities = usePublicCapabilities();
+  function openDemo() {
+    if (capabilities?.demo_enabled === false) window.location.assign("/agent-a-thon");
+    else dialog.current?.showModal();
+  }
+
   async function enterDemo() {
     setDemoBusy(true);
     setDemoError("");
@@ -232,7 +237,7 @@ export default function PublicSite({ segments }: { segments: string[] }) {
   let content: ReactNode;
   switch (route) {
     case "home":
-      content = <Home openDemo={() => dialog.current?.showModal()} />;
+      content = <Home openDemo={openDemo} />;
       break;
     case "product":
       content = <Product />;
@@ -241,7 +246,7 @@ export default function PublicSite({ segments }: { segments: string[] }) {
       content = (
         <Solutions
           slug={segments[1]}
-          openDemo={() => dialog.current?.showModal()}
+          openDemo={openDemo}
         />
       );
       break;
@@ -410,12 +415,12 @@ export default function PublicSite({ segments }: { segments: string[] }) {
         </p>
         <ErrorNotice message={demoError} />
         <button
-          onClick={enterDemo}
-          disabled={demoBusy || capabilities?.demo_enabled === false}
+          onClick={capabilities?.demo_enabled === false ? openDemo : enterDemo}
+          disabled={demoBusy}
           className="public-button public-primary"
         >
           {capabilities?.demo_enabled === false
-            ? "Interactive demo is disabled on this deployment"
+            ? "Explore live U.S. prospects"
             : demoBusy
               ? "Opening sample workspace…"
               : "Open interactive demo"}
@@ -1878,16 +1883,18 @@ function AuthPage({ route }: { route: string }) {
               <div className="auth-divider">
                 <span>or take a look around</span>
               </div>
-              <button
-                disabled={busy || capabilities?.demo_enabled === false}
-                className="public-button public-secondary public-full"
-                onClick={demo}
-              >
-                <Icon name="play" /> Explore the sample workspace
-              </button>
-              <p className="public-form-footnote">
-                Fictional sample data. Available when demo mode is enabled.
-              </p>
+              {capabilities?.demo_enabled === false ? (
+                <Link href="/agent-a-thon" className="public-button public-secondary public-full">
+                  Explore live U.S. prospects
+                </Link>
+              ) : (
+                <>
+                  <button disabled={busy} className="public-button public-secondary public-full" onClick={demo}>
+                    <Icon name="play" /> Explore the sample workspace
+                  </button>
+                  <p className="public-form-footnote">Fictional sample data.</p>
+                </>
+              )}
             </>
           )}
         </div>
