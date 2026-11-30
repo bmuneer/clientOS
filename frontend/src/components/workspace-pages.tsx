@@ -65,7 +65,7 @@ export default function WorkspacePages({
     return segments[1] ? (
       <RecordDetail resource="agents" id={segments[1]} />
     ) : (
-      <Agents />
+      <Agents ssi={user.demo && user.email?.startsWith("ssi-")} />
     );
   if (section === "catalog" && segments[1] === "price-books")
     return (
@@ -594,12 +594,33 @@ function RecordEditor({
     </Modal>
   );
 }
-function Agents() {
+function Agents({ ssi }: { ssi: boolean }) {
   const records = useRecords("agents");
   const { items, loading, error, reload } = records;
   const [edit, setEdit] = useState<RecordItem | true | null>(null),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
+  const retry = useRef("");
+  const discover = async () => {
+    setBusy(true);
+    setNotice("Checking U.S. employer postings…");
+    try {
+      const workflows = await api("/workflows");
+      const workflow = workflows.items.find((w: RecordItem) => w.research_stages);
+      if (!workflow) throw new Error("Reopen the SSI demo to load the prospecting workflow.");
+      retry.current ||= crypto.randomUUID();
+      const result = await api("/workflows/" + workflow.id + "/run", {
+        method: "POST", headers: { "Idempotency-Key": retry.current }, body: JSON.stringify({}),
+      });
+      retry.current = "";
+      setNotice(result.output);
+      await reload();
+    } catch (cause) {
+      setNotice((cause as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
   const pause = async () => {
     setBusy(true);
     try {
@@ -629,9 +650,10 @@ function Agents() {
   return (
     <>
       <PageHeader
-        title="Your AI team"
-        description="Specialists working together across the client journey."
+        title={ssi ? "SSI lead generation team" : "Your AI team"}
+        description={ssi ? "Find U.S. hiring signals, match them to SSI services, and prepare outreach for review." : "Specialists working together across the client journey."}
       >
+        {ssi && <Button onClick={discover} disabled={busy || loading}>Find U.S. leads</Button>}
         <Link className="btn btn-secondary" href="/app/runs">
           <Icon name="clock" />
           View run history
@@ -644,13 +666,13 @@ function Agents() {
       <ErrorNotice error={error} onRetry={reload} />
       {notice && (
         <div className="notice" role="status">
-          {notice}
+          {notice} {ssi && <Link href="/app/leads">Review leads →</Link>}
         </div>
       )}
       <div className="orchestrator">
         <strong>
           <span className="brand-mark" />
-          ClientOS Orchestrator
+          {ssi ? "SSI prospecting workflow" : "ClientOS Orchestrator"}
         </strong>
         <Badge
           tone={items.some((a) => a.status === "Active") ? "green" : "muted"}
@@ -668,7 +690,7 @@ function Agents() {
         >
           <Icon name="pause" size={16} />
           {busy
-            ? "Pausing…"
+            ? "Working…"
             : records.total > records.pageSize
               ? "Pause page"
               : "Pause all"}

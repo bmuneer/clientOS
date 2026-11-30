@@ -37,7 +37,7 @@ class DraftRequest(StrictModel):
     instructions: str = Field(default="", max_length=2000)
 
 
-async def call_provider(prompt: str, kind: Literal["Outreach", "Proposal"]) -> tuple[str, str]:
+async def call_provider(prompt: str, kind: Literal["Outreach", "Proposal"], instructions: str = DRAFT_INSTRUCTIONS) -> tuple[str, str]:
     litellm_key = settings.litellm_api_key.get_secret_value()
     if litellm_key or settings.llm_model == "ssi-relay":
         base_url, api_key = ((LITELLM_BASE_URL, litellm_key) if litellm_key
@@ -55,7 +55,7 @@ async def call_provider(prompt: str, kind: Literal["Outreach", "Proposal"]) -> t
         "model": model,
         "max_tokens": max_tokens,
         "messages": [
-            {"role": "system", "content": DRAFT_INSTRUCTIONS},
+            {"role": "system", "content": instructions},
             {"role": "user", "content": prompt},
         ],
         **provider_options,
@@ -95,6 +95,11 @@ async def generate_draft(payload: DraftRequest, request: Request, user: Actor, d
         raise HTTPException(503, "No AI provider is configured. Set LITELLM_API_KEY on the API service.")
     await rate_limit(db, request, f"ai:{user.workspace_id}", limit=30, seconds=3600, per_ip=not use_litellm)
     lead = await get_record("leads", payload.lead_id, user, db)
+    from .ssi_prospecting import team_records
+    team = await team_records(db, user.workspace_id)
+    specialist = team.get(payload.kind)
+    if specialist and specialist.status != "Active":
+        raise HTTPException(409, f"Activate the {payload.kind} specialist before requesting this draft.")
     source_version = lead.version
     if lead.status == "Suppressed":
         raise HTTPException(409, "Draft generation is disabled for suppressed contacts")
@@ -104,6 +109,8 @@ async def generate_draft(payload: DraftRequest, request: Request, user: Actor, d
     prompt = json.dumps({
         "draft_type": payload.kind,
         "requested_focus": payload.instructions,
+        "specialist_guidance": specialist.data["instructions"] if specialist else "",
+        "employer_evidence": lead.data.get("_employer_evidence"),
         "lead": {"name": person, "company": company, "title": lead.data.get("title", ""),
                  "industry": lead.data.get("industry", ""), "country": lead.data.get("country", ""),
                  "notes": (lead.data.get("notes") or "")[:1500]},
@@ -138,7 +145,11 @@ async def generate_draft(payload: DraftRequest, request: Request, user: Actor, d
     approval = Record(workspace_id=user.workspace_id, kind="approvals", name=document["name"],
                       status="Pending", data=document)
     db.add(approval)
-    run_data = Run(name=f"Generate {payload.kind.lower()} draft", processed=1,
+    if specialist:
+        await db.refresh(specialist, with_for_update=True)
+        specialist.data = {**specialist.data, "runs": specialist.data.get("runs", 0) + 1}
+        specialist.version += 1
+    run_data = Run(name=f"Generate {payload.kind.lower()} draft", processed=1, agent_id=specialist.id if specialist else None,
                    duration_ms=int((time.monotonic()-started)*1000), output="Draft saved for human review. No message sent.").model_dump(mode="json")
     db.add(Record(workspace_id=user.workspace_id, kind="runs", name=run_data["name"], status="Completed", data=run_data))
     await db.flush()

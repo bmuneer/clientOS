@@ -82,7 +82,7 @@ async def run_workflow(workflow_id: str, user: Actor, db: DB, payload: WorkflowR
         if existing:
             return serialize(existing)
     if workflow.unique_key == WORKFLOW_KEY:
-        processed, output = await discover(db, user)
+        processed, output = await discover(db, user, workflow)
     else:
         processed, output = await execute_steps(workflow, payload, user, db)
     document = Run(name=workflow.name, workflow_id=workflow.id, processed=processed,

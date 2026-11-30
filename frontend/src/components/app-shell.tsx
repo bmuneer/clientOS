@@ -297,7 +297,7 @@ export default function AppShell({ segments }: { segments: string[] }) {
         </header>
         <main className="app-content" id="main-content">
           {ssiDemo && section === "leads" && !segments[1] && (
-            <Link className="btn btn-primary" href="/app/workflows">Open SSI prospecting workflow →</Link>
+            <Link className="btn btn-primary" href="/app/agents">Open SSI lead generation team →</Link>
           )}
           <div>
             {section === "mission-control" && !ssiDemo ? (

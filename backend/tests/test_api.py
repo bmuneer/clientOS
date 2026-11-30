@@ -482,6 +482,10 @@ async def test_ssi_discovery_records_verified_sources_without_duplicate_leads(cl
             return []
         return [("123", "Data Engineer", "United States", "https://example.com/jobs/123",
                  "Data & Analytics", "data-analytics")]
+    from app import ai
+    async def prioritize(*args):
+        return "ssi:figma:123", "claude-haiku"
+    monkeypatch.setattr(ai, "call_provider", prioritize)
     monkeypatch.setattr(ssi_prospecting, "read_board", board)
     auth = (await client.post("/api/v1/auth/ssi-demo")).json()
     client.headers["X-CSRF-Token"] = auth["csrf_token"]
@@ -497,3 +501,9 @@ async def test_ssi_discovery_records_verified_sources_without_duplicate_leads(cl
     update = await client.patch("/api/v1/leads/" + saved[0]["id"],
                                 headers={"If-Match": str(saved[0]["version"])}, json={"notes": "Reviewed"})
     assert update.status_code == 200 and update.json()["employer_evidence"]["service"] == "Data & Analytics"
+    team = {a["name"]: a for a in (await client.get("/api/v1/agents")).json()["items"]}
+    assert len(team) == 6 and team["Qualification"]["runs"] == 1 and team["Discovery"]["runs"] == 2
+    assert team["Outreach"]["runs"] == 0
+    agent = team["Discovery"]
+    await client.patch("/api/v1/agents/" + agent["id"], headers={"If-Match": str(agent["version"])}, json={"status": "Paused"})
+    assert (await client.post(f"/api/v1/workflows/{workflow['id']}/run", json={})).status_code == 409
