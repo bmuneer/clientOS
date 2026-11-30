@@ -79,17 +79,17 @@ The API uses `claude-haiku` for outreach (up to 500 output tokens) and `claude-s
 
 ## Agent-A-Thon judging demo
 
-Open [the local judging demo](http://localhost:8080/agent-a-thon) after starting Compose. It runs without an account and uses three fictional prospects. Select **Ridgeline Support** to test an AI hiring signal, **Cedarline Logistics** to test an explicit partner request, or **Spruce Systems** to test an out-of-market prospect.
+Open [the local judging demo](http://localhost:8080/agent-a-thon) after starting Compose. It runs without an account and checks the public Figma, Affirm and Samsara hiring boards for U.S. AI, machine learning and data engineering openings. Select an employer to inspect the posting and qualify the opportunity for SSI.
 
 1. Sonnet plans a lookup and requests the `read_prospect_evidence` tool for the selected prospect.
-2. The app executes the tool against its fictional evidence and hands the result to Haiku to qualify.
+2. The app executes the tool against the selected employer posting and hands the result to Haiku to qualify.
 3. The qualification determines whether Haiku prepares an outreach draft for human review. A nonmatch ends the run before drafting.
 
-The app displays the planning request, tool result, qualification, and resulting action. Runs make at most three token-capped model calls without automatic retries. The public demo uses an instance-level request limit and checks the shared LiteLLM budget before generation, reserving the last $5. The demo only accepts the built-in scenarios.
+The app displays the planning request, tool result, qualification, and resulting action. Runs make at most three token-capped model calls without automatic retries. The public demo uses an instance-level request limit and checks the shared LiteLLM budget before generation, reserving the last $5. The demo accepts only posting IDs found by the server.
 
 For Vercel, use Next.js with **frontend** as the root directory. Set `CLIENTOS_JUDGING_ONLY=true` and add `LITELLM_API_KEY` as a sensitive server-side production variable before deploying. The production root redirects to the judging demo. This demo runs on the Next.js server and needs no PostgreSQL or FastAPI deployment.
 
-**Submission summary.** ClientOS helps a software house evaluate U.S. IT and AI sales prospects. A Sonnet research planner requests the prospect evidence tool, a Haiku qualifier checks the signal against the target market and services, and a Haiku outreach agent drafts a message for human review when there is a fit. The public demo shows the steps using fictional prospects.
+**Submission summary.** ClientOS helps a software house evaluate U.S. IT and AI sales prospects. A Sonnet research planner requests the prospect evidence tool, a Haiku qualifier checks the signal against the target market and services, and a Haiku outreach agent drafts a message for human review when there is a fit. The public demo links to employer evidence and treats hiring activity as exploratory until vendor interest is confirmed.
 
 ## Validation
 

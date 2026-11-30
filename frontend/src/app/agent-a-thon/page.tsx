@@ -1,3 +1,4 @@
+import { discoverProspects } from "../../lib/judging-discovery";
 import type { Metadata } from "next";
 import { JudgingDemo } from "./judging-demo";
 
@@ -5,9 +6,10 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "ClientOS · Agent-A-Thon demo",
-  description: "Watch ClientOS qualify a sample U.S. prospect and prepare an outreach draft for review.",
+  description: "Watch ClientOS qualify a U.S. hiring signal for SSI and prepare an outreach draft for review.",
 };
 
-export default function JudgingPage() {
-  return <JudgingDemo />;
+export default async function JudgingPage() {
+  const result = await discoverProspects();
+  return <JudgingDemo {...result} />;
 }

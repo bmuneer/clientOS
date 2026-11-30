@@ -1,11 +1,11 @@
 import "server-only";
 
-import { prospects, type JudgeRun, type JudgeStep, type Prospect } from "./judging-scenarios";
+import { type JudgeRun, type JudgeStep, type Prospect } from "./judging-scenarios";
 
 const gateway = "https://apissidevbuddy-qa.ssidecisions.com/litellm";
 const planner = "claude-sonnet-5-5";
 const haiku = "claude-haiku";
-const offer = "Harbor Lane Software provides software engineering, API integrations, and AI workflow automation for B2B teams. A small pilot is possible subject to discovery. No pricing, timeline, delivery commitments or past results are approved.";
+const offer = "Strategic Systems International (SSI) provides software development, data and analytics, cloud services, and enterprise AI and intelligent automation. No pricing, timeline, delivery commitments or past results are approved.";
 
 type Message = {
   content?: string | null;
@@ -101,11 +101,11 @@ export async function runJudgingWorkflow(prospect: Prospect, key: string, steps:
       type: "function",
       function: {
         name: "read_prospect_evidence",
-        description: "Retrieve the location, contact role and fictional public business signal for the selected prospect.",
+        description: "Retrieve the location, public job posting for the selected prospect.",
         parameters: {
           type: "object",
           properties: {
-            prospect_id: { type: "string", enum: prospects.map((item) => item.id) },
+            prospect_id: { type: "string", enum: [prospect.id] },
             purpose: { type: "string", description: "A short explanation of the evidence needed to decide whether to pursue this prospect." },
           },
           required: ["prospect_id", "purpose"],
@@ -123,7 +123,7 @@ export async function runJudgingWorkflow(prospect: Prospect, key: string, steps:
     { objective, evidence: result.prospect, offer },
   ));
   const decision = prospect.region === "US" ? qualification.decision : "skip";
-  const reason = prospect.region === "US" ? qualification.reason : "The supplied evidence identifies a Canadian project outside the U.S. target market.";
+  const reason = prospect.region === "US" ? qualification.reason : "The evidence is outside the U.S. target market.";
   steps.push({ title: "Decide whether to pursue", actor: `Qualification agent · ${haiku}`, detail: `${decision === "explore" ? "Exploratory fit" : decision === "qualified" ? "Qualified" : "Skipped"} · ${reason}` });
 
   if (decision === "skip") {
@@ -132,7 +132,7 @@ export async function runJudgingWorkflow(prospect: Prospect, key: string, steps:
   }
 
   const message = await complete(key, haiku, 460,
-    "Write a short B2B outreach draft for human review. Use only facts in the evidence and offer. Refer to a hiring signal as a reason to ask a question. Keep a vendor request distinct from a confirmed engagement. Do not invent consent, pricing, past performance or delivery commitments. Include a subject, email body and one clear next step. Output only the draft.",
+    "Write a short B2B outreach draft for human review. Identify the sender as Strategic Systems International (SSI). Use only facts in the evidence and offer. Refer to a hiring signal as a reason to ask a question. Keep a vendor request distinct from a confirmed engagement. Do not invent consent, pricing, past performance or delivery commitments. Include a subject, email body and one clear next step. Output only the draft.",
     { evidence: result.prospect, qualification: { decision, reason }, offer },
   );
   const draft = message.content?.trim();

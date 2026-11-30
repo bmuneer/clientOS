@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { prospects, type JudgeRun, type Prospect } from "../../lib/judging-scenarios";
+import { type JudgeRun, type Prospect } from "../../lib/judging-scenarios";
 import styles from "./judging.module.css";
 
-export function JudgingDemo() {
-  const [selectedId, setSelectedId] = useState<Prospect["id"]>(prospects[0].id);
+export function JudgingDemo({ prospects, unavailable }: { prospects: Prospect[]; unavailable: string[] }) {
+  const [selectedId, setSelectedId] = useState<Prospect["id"]>(prospects[0]?.id ?? "");
   const [run, setRun] = useState<JudgeRun | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const selected = prospects.find((item) => item.id === selectedId);
 
   async function start() {
     setBusy(true);
@@ -16,6 +18,7 @@ export function JudgingDemo() {
     try {
       const response = await fetch("/agent-a-thon/run", {
         method: "POST",
+        signal: AbortSignal.timeout(60_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prospectId: selectedId }),
       });
@@ -38,13 +41,15 @@ export function JudgingDemo() {
         <span>SSI Agent-A-Thon</span>
       </header>
       <section className={styles.hero}>
-        <h1>Find a fit for your IT and AI services</h1>
-        <p>Choose a fictional prospect. ClientOS checks the evidence, decides if the prospect fits a U.S. software house campaign, and drafts an introduction when there’s a match.</p>
+        <h1>U.S. sales prospects for SSI</h1>
+        <p>These companies are hiring for work related to Strategic Systems International’s AI, data and software engineering services. A job opening is an exploratory sales signal. Vendor interest still needs confirmation.</p>
       </section>
 
       <div className={styles.workspace}>
         <section className={styles.picker} aria-labelledby="sample-prospects">
-          <h2 id="sample-prospects">Sample prospects</h2>
+          <h2 id="sample-prospects">Public hiring signals</h2>
+          {unavailable.length > 0 && <p role="status">Source temporarily unavailable: {unavailable.join(", ")}.</p>}
+          {!prospects.length && <p>No matching postings available. Refresh to check again.</p>}
           <fieldset className={styles.prospects} disabled={busy} aria-labelledby="sample-prospects">
             {prospects.map((prospect) => (
               <label className={styles.option} key={prospect.id} data-selected={selectedId === prospect.id}>
@@ -63,14 +68,15 @@ export function JudgingDemo() {
               </label>
             ))}
           </fieldset>
-          <button className={styles.start} type="button" disabled={busy} onClick={start}>
-            {busy ? "Agents are working…" : "Run prospect workflow"}
+          {selected && <p><a href={selected.source} target="_blank" rel="noreferrer">View employer posting ↗</a></p>}
+          <button className={styles.start} type="button" disabled={busy || !selected} onClick={start}>
+            {busy ? "Agents are working…" : "Qualify prospect and draft outreach"}
           </button>
         </section>
 
         <section className={styles.results} aria-labelledby="agent-activity" aria-busy={busy}>
           <h2 id="agent-activity">Agent activity</h2>
-          {!run && <p role="status">{busy ? "Running the live workflow through SSI LiteLLM." : "Run a prospect to see the evidence lookup, the qualification decision, and any draft."}</p>}
+          {!run && <p role="status">{busy ? "Running the live workflow through SSI LiteLLM." : "Select a hiring signal to see its fit for SSI and prepare a draft."}</p>}
           {run?.steps.length ? (
             <ol className={styles.trace}>
               {run.steps.map((step) => (

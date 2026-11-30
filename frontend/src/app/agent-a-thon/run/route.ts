@@ -1,5 +1,6 @@
 import { checkJudgingBudget, JudgeRunError, runJudgingWorkflow } from "../../../lib/judging-run";
-import { prospects, type JudgeStep } from "../../../lib/judging-scenarios";
+import { discoverProspects } from "../../../lib/judging-discovery";
+import { type JudgeStep } from "../../../lib/judging-scenarios";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -45,8 +46,10 @@ export async function POST(request: Request) {
   } catch {
     return reply({ error: "Select one available prospect." }, 400);
   }
+  if (typeof prospectId !== "string" || !/^(figma|affirm|samsara)-[0-9]+$/.test(prospectId)) return reply({ error: "Select one available prospect." }, 400);
+  const { prospects, unavailable } = await discoverProspects();
   const prospect = prospects.find((item) => item.id === prospectId);
-  if (!prospect) return reply({ error: "Select one available prospect." }, 400);
+  if (!prospect) return reply({ error: unavailable.length ? "A hiring source is unavailable. Refresh and try again." : "This posting changed. Refresh the prospect list." }, 409);
 
   const key = process.env.LITELLM_API_KEY;
   if (!key) return reply({ error: "The demo requires a server-side LiteLLM key." }, 503);
