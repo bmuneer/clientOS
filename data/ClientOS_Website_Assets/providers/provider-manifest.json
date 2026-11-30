@@ -1,0 +1,154 @@
+{
+  "title": "ClientOS third-party provider logo sources",
+  "verifiedDate": "2026-11-12",
+  "assetCount": 0,
+  "resourceCount": 11,
+  "status": "official_resource_links_only",
+  "limitation": "This folder contains source references, not provider-logo binaries. Direct shell HTTPS retrieval timed out. Web retrieval exposed source pages and some exact asset URLs, but returned no savable image bytes; it rejected SVG/ZIP content or reported restricted/access-denied downloads. No blocked access path was bypassed.",
+  "provenance": "Official brand pages, official product documentation, and official organization repositories. No provider marks were redrawn or generated.",
+  "providers": [
+    {
+      "name": "Google",
+      "intendedFilename": "google-g.png",
+      "sourceURL": "https://developers.google.com/identity/branding-guidelines",
+      "downloadURL": "https://developers.google.com/static/identity/images/g-logo.png",
+      "format": "PNG",
+      "additionalResources": [
+        "https://developers.google.com/static/identity/images/signin-assets.zip"
+      ],
+      "note": "Official Google Identity branding page and current G image. The PNG was displayed by web retrieval, but no savable image bytes were returned.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "Microsoft",
+      "intendedFilename": "microsoft-symbol.svg",
+      "sourceURL": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps",
+      "downloadURL": "https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.svg",
+      "format": "SVG",
+      "additionalResources": [
+        "https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.png"
+      ],
+      "note": "Official Microsoft identity symbol download. Web retrieval cannot export SVG; PNG display returned only a reference, not savable bytes.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "Gmail",
+      "intendedFilename": "gmail.svg",
+      "sourceURL": "https://knowledge.workspace.google.com/admin/getting-started/brand-your-internal-communications-with-google-workspace",
+      "downloadURL": "https://knowledge.workspace.google.com/static/images/icons/product/gmail.svg",
+      "format": "SVG",
+      "additionalResources": [
+        "https://drive.google.com/file/d/18IjIi_3-1yqMRcBruNHgpSf0qAI0dN7M/view?usp=sharing"
+      ],
+      "note": "Official Google Workspace product icon. Web retrieval does not export SVG. The linked Workspace ZIP displayed a sign-in wall and was not accessed.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "Google Calendar",
+      "intendedFilename": "google-calendar.svg",
+      "sourceURL": "https://knowledge.workspace.google.com/admin/getting-started/brand-your-internal-communications-with-google-workspace",
+      "downloadURL": "https://knowledge.workspace.google.com/static/images/icons/product/calendar.svg",
+      "format": "SVG",
+      "additionalResources": [
+        "https://drive.google.com/file/d/18IjIi_3-1yqMRcBruNHgpSf0qAI0dN7M/view?usp=sharing"
+      ],
+      "note": "Official Google Workspace product icon. Web retrieval does not export SVG. The linked Workspace ZIP displayed a sign-in wall and was not accessed.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "HubSpot",
+      "intendedFilename": null,
+      "sourceURL": "https://www.hubspot.com/newsroom",
+      "downloadURL": "https://www.hubspot.com/hubfs/WBZ%202025%20Rebrand/HubSpot%20Logo/HubSpot%20Logo%20Zip/HubSpot%20Logos_2025.zip",
+      "format": "ZIP; contents not inspected",
+      "note": "Official newsroom Media Kit > Logos download; described as black, white, and color web logo variants. Web retrieval cannot export ZIP archives.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "OpenAI",
+      "intendedFilename": null,
+      "sourceURL": "https://openai.com/brand/",
+      "downloadURL": null,
+      "format": "Not confirmed",
+      "note": "Official brand page includes Wordmark, Blossom, and a Download logos control. A direct downloadable file URL was not exposed in accessible page text.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "Anthropic",
+      "intendedFilename": null,
+      "sourceURL": "https://www.anthropic.com/legal",
+      "downloadURL": null,
+      "format": "Not confirmed",
+      "additionalResources": [
+        "https://assets.claude.com/f7874b435aabdaee5f836e888b4439b9b56a934b.pdf"
+      ],
+      "note": "Official trademark guidance located. No accessible public logo binary download was confirmed; the linked PDF is guidance, not a logo file.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "Qwen",
+      "intendedFilename": "qwen-icon.svg",
+      "sourceURL": "https://github.com/QwenLM/Qwen-MM-Plugins/blob/main/src/capabilities/video-edit/skill/assets/images/qwen-icon.svg",
+      "downloadURL": "https://github.com/QwenLM/Qwen-MM-Plugins/raw/refs/heads/main/src/capabilities/video-edit/skill/assets/images/qwen-icon.svg",
+      "format": "SVG",
+      "note": "Asset present in the official QwenLM repository. Web retrieval reported the Raw URL as restricted; no alternate access path was attempted.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "DeepSeek",
+      "intendedFilename": "deepseek-logo.svg",
+      "sourceURL": "https://github.com/deepseek-ai/DeepSeek-LLM/blob/main/images/logo.svg",
+      "downloadURL": "https://github.com/deepseek-ai/DeepSeek-LLM/raw/refs/heads/main/images/logo.svg",
+      "format": "SVG",
+      "additionalResources": [
+        "https://github.com/deepseek-ai/awesome-deepseek-integration/blob/main/docs/_logo%20svg/guidelines.md"
+      ],
+      "note": "Asset present in the official deepseek-ai repository. Web retrieval reported the Raw URL as restricted; no alternate access path was attempted.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "LinkedIn",
+      "intendedFilename": null,
+      "sourceURL": "https://brand.linkedin.com/downloads",
+      "downloadURL": null,
+      "format": "Not confirmed",
+      "additionalResources": [
+        "https://brand.linkedin.com/in-logo",
+        "https://brand.linkedin.com/linkedin-logo"
+      ],
+      "note": "Official download page offers the [in] icon and LinkedIn wordmark. Direct binary links were not exposed in accessible page text.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    },
+    {
+      "name": "Upwork",
+      "intendedFilename": null,
+      "sourceURL": "https://www.upwork.com/press",
+      "downloadURL": null,
+      "format": "Not confirmed",
+      "note": "Official search result identifies an Upwork Logos download in the newsroom. Opening the page returned HTTP 403, so the binary link and contents were not confirmed.",
+      "filename": null,
+      "status": "not_downloaded",
+      "localFilePresent": false
+    }
+  ]
+}

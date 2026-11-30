@@ -1,0 +1,1710 @@
+{
+  "name": "ClientOS \u2014 53 SVG + 53 transparent PNG icons",
+  "version": "1.0",
+  "count": 53,
+  "style": {
+    "view_box": "0 0 24 24",
+    "stroke": "currentColor",
+    "default_color": "#ADBC9F",
+    "stroke_width": 1.8,
+    "linecap": "round",
+    "linejoin": "round",
+    "fill": "none",
+    "background": "transparent"
+  },
+  "usage": {
+    "svg": "Inline the SVG and set CSS color to change its stroke. The color presentation attribute is the sage fallback.",
+    "png": "512 x 512 transparent RGBA PNG companion, rendered from the original SVG.",
+    "accessibility": "Each SVG includes a descriptive title and role=img. For an icon inside a labeled button, use aria-hidden=true on the icon to avoid duplicate announcements."
+  },
+  "provenance": "Original geometric interface symbols drawn for this ClientOS asset pack. No third-party brand marks are included.",
+  "external_brand_assets": [
+    "Google",
+    "Microsoft",
+    "Gmail",
+    "HubSpot",
+    "OpenAI",
+    "Anthropic",
+    "Qwen",
+    "DeepSeek",
+    "LinkedIn",
+    "Upwork"
+  ],
+  "icons": [
+    {
+      "id": "overview-home",
+      "title": "Overview / home",
+      "svg": "svg/overview-home.svg",
+      "png": "png/overview-home.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Dashboard navigation",
+        "Mobile home"
+      ]
+    },
+    {
+      "id": "search-discover",
+      "title": "Search / discovery",
+      "svg": "svg/search-discover.svg",
+      "png": "png/search-discover.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Discovery agent",
+        "Lead search",
+        "Global search"
+      ]
+    },
+    {
+      "id": "users-leads",
+      "title": "People / leads",
+      "svg": "svg/users-leads.svg",
+      "png": "png/users-leads.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Lead library navigation",
+        "Team members"
+      ]
+    },
+    {
+      "id": "opportunities-binoculars",
+      "title": "Opportunities / binoculars",
+      "svg": "svg/opportunities-binoculars.svg",
+      "png": "png/opportunities-binoculars.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Opportunity monitor agent",
+        "Opportunity navigation"
+      ]
+    },
+    {
+      "id": "pipeline-kanban",
+      "title": "Sales pipeline",
+      "svg": "svg/pipeline-kanban.svg",
+      "png": "png/pipeline-kanban.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Pipeline navigation",
+        "Pipeline board view"
+      ]
+    },
+    {
+      "id": "ai-sparkles",
+      "title": "AI assistance",
+      "svg": "svg/ai-sparkles.svg",
+      "png": "png/ai-sparkles.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "AI agents navigation",
+        "AI assistance controls"
+      ]
+    },
+    {
+      "id": "workflow-nodes",
+      "title": "Workflow nodes",
+      "svg": "svg/workflow-nodes.svg",
+      "png": "png/workflow-nodes.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Workflow navigation",
+        "Workflow builder"
+      ]
+    },
+    {
+      "id": "campaigns-megaphone",
+      "title": "Campaigns / megaphone",
+      "svg": "svg/campaigns-megaphone.svg",
+      "png": "png/campaigns-megaphone.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Campaign navigation",
+        "Campaign announcements"
+      ]
+    },
+    {
+      "id": "inbox-tray",
+      "title": "Shared inbox",
+      "svg": "svg/inbox-tray.svg",
+      "png": "png/inbox-tray.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Inbox navigation",
+        "Message list"
+      ]
+    },
+    {
+      "id": "approval-check-circle",
+      "title": "Approval / check circle",
+      "svg": "svg/approval-check-circle.svg",
+      "png": "png/approval-check-circle.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Approval navigation",
+        "Completed status"
+      ]
+    },
+    {
+      "id": "proposal-document",
+      "title": "Proposal / document",
+      "svg": "svg/proposal-document.svg",
+      "png": "png/proposal-document.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Proposal navigation",
+        "Proposal agent",
+        "Document files"
+      ]
+    },
+    {
+      "id": "catalog-box",
+      "title": "Catalog / product box",
+      "svg": "svg/catalog-box.svg",
+      "png": "png/catalog-box.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Catalog navigation",
+        "Product offering"
+      ]
+    },
+    {
+      "id": "knowledge-book",
+      "title": "Knowledge / open book",
+      "svg": "svg/knowledge-book.svg",
+      "png": "png/knowledge-book.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Knowledge navigation",
+        "Knowledge sources"
+      ]
+    },
+    {
+      "id": "calendar",
+      "title": "Calendar / follow-up",
+      "svg": "svg/calendar.svg",
+      "png": "png/calendar.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Calendar navigation",
+        "Follow-up agent",
+        "Meeting controls"
+      ]
+    },
+    {
+      "id": "analytics-bars",
+      "title": "Analytics / bar chart",
+      "svg": "svg/analytics-bars.svg",
+      "png": "png/analytics-bars.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Analytics navigation",
+        "Analytics agent",
+        "Profile signals"
+      ]
+    },
+    {
+      "id": "integrations-plug",
+      "title": "Integrations / plug",
+      "svg": "svg/integrations-plug.svg",
+      "png": "png/integrations-plug.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Integration navigation",
+        "Connect source"
+      ]
+    },
+    {
+      "id": "settings-gear",
+      "title": "Settings / gear",
+      "svg": "svg/settings-gear.svg",
+      "png": "png/settings-gear.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Settings navigation",
+        "Configuration controls"
+      ]
+    },
+    {
+      "id": "notification-bell",
+      "title": "Notifications",
+      "svg": "svg/notification-bell.svg",
+      "png": "png/notification-bell.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Topbar notifications",
+        "Notification settings"
+      ]
+    },
+    {
+      "id": "shield-security",
+      "title": "Security / shield",
+      "svg": "svg/shield-security.svg",
+      "png": "png/shield-security.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Security settings",
+        "Access protection"
+      ]
+    },
+    {
+      "id": "billing-wallet",
+      "title": "Billing / wallet",
+      "svg": "svg/billing-wallet.svg",
+      "png": "png/billing-wallet.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Billing navigation",
+        "Payment method"
+      ]
+    },
+    {
+      "id": "target-qualification",
+      "title": "Qualification / target",
+      "svg": "svg/target-qualification.svg",
+      "png": "png/target-qualification.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Qualification agent",
+        "Ideal-client profile"
+      ]
+    },
+    {
+      "id": "send-outreach",
+      "title": "Outreach / paper plane",
+      "svg": "svg/send-outreach.svg",
+      "png": "png/send-outreach.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Outreach agent",
+        "Send action"
+      ]
+    },
+    {
+      "id": "database-crm",
+      "title": "CRM / database",
+      "svg": "svg/database-crm.svg",
+      "png": "png/database-crm.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "CRM manager agent",
+        "Data sources"
+      ]
+    },
+    {
+      "id": "code-services",
+      "title": "Software / code",
+      "svg": "svg/code-services.svg",
+      "png": "png/code-services.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Software and services industry card",
+        "Developer integrations"
+      ]
+    },
+    {
+      "id": "trade-boxes",
+      "title": "Trading / stacked boxes",
+      "svg": "svg/trade-boxes.svg",
+      "png": "png/trade-boxes.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Trading and sourcing industry card",
+        "Consolidated offerings"
+      ]
+    },
+    {
+      "id": "upload",
+      "title": "Upload",
+      "svg": "svg/upload.svg",
+      "png": "png/upload.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Lead import",
+        "Knowledge upload",
+        "Catalog import"
+      ]
+    },
+    {
+      "id": "download",
+      "title": "Download",
+      "svg": "svg/download.svg",
+      "png": "png/download.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Proposal PDF",
+        "Invoices",
+        "Reports"
+      ]
+    },
+    {
+      "id": "filter",
+      "title": "Filters",
+      "svg": "svg/filter.svg",
+      "png": "png/filter.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Lead lists",
+        "Inbox filters",
+        "Reports"
+      ]
+    },
+    {
+      "id": "plus",
+      "title": "Add",
+      "svg": "svg/plus.svg",
+      "png": "png/plus.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Create actions",
+        "Add workflow step"
+      ]
+    },
+    {
+      "id": "edit-pencil",
+      "title": "Edit",
+      "svg": "svg/edit-pencil.svg",
+      "png": "png/edit-pencil.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Record editing",
+        "Proposal editing",
+        "Settings"
+      ]
+    },
+    {
+      "id": "trash",
+      "title": "Delete",
+      "svg": "svg/trash.svg",
+      "png": "png/trash.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Remove items",
+        "Delete draft",
+        "Catalog line removal"
+      ]
+    },
+    {
+      "id": "external-link",
+      "title": "Open external link",
+      "svg": "svg/external-link.svg",
+      "png": "png/external-link.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Source evidence",
+        "Source portal",
+        "Provider documentation"
+      ]
+    },
+    {
+      "id": "chevron-right",
+      "title": "Chevron right",
+      "svg": "svg/chevron-right.svg",
+      "png": "png/chevron-right.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Row drilldown",
+        "Next step",
+        "Drawer navigation"
+      ]
+    },
+    {
+      "id": "chevron-down",
+      "title": "Chevron down",
+      "svg": "svg/chevron-down.svg",
+      "png": "png/chevron-down.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Select menus",
+        "Accordion controls"
+      ]
+    },
+    {
+      "id": "arrow-left",
+      "title": "Arrow left",
+      "svg": "svg/arrow-left.svg",
+      "png": "png/arrow-left.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Back navigation",
+        "Previous page"
+      ]
+    },
+    {
+      "id": "arrow-right",
+      "title": "Arrow right",
+      "svg": "svg/arrow-right.svg",
+      "png": "png/arrow-right.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Next navigation",
+        "CTA arrow"
+      ]
+    },
+    {
+      "id": "close",
+      "title": "Close",
+      "svg": "svg/close.svg",
+      "png": "png/close.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Dismiss dialog",
+        "Remove chip"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check",
+      "svg": "svg/check.svg",
+      "png": "png/check.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Selected checkbox",
+        "Completed step"
+      ]
+    },
+    {
+      "id": "warning-triangle",
+      "title": "Warning",
+      "svg": "svg/warning-triangle.svg",
+      "png": "png/warning-triangle.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Blocked action",
+        "Partial failure",
+        "Readiness issue"
+      ]
+    },
+    {
+      "id": "info-circle",
+      "title": "Information",
+      "svg": "svg/info-circle.svg",
+      "png": "png/info-circle.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Field help",
+        "Explanations",
+        "State banners"
+      ]
+    },
+    {
+      "id": "refresh-retry",
+      "title": "Refresh / retry",
+      "svg": "svg/refresh-retry.svg",
+      "png": "png/refresh-retry.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Retry failed step",
+        "Reconnect",
+        "Refresh data"
+      ]
+    },
+    {
+      "id": "pause",
+      "title": "Pause",
+      "svg": "svg/pause.svg",
+      "png": "png/pause.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Pause campaign",
+        "Pause agent",
+        "Stop future follow-ups"
+      ]
+    },
+    {
+      "id": "play",
+      "title": "Run / play",
+      "svg": "svg/play.svg",
+      "png": "png/play.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Run agent preview",
+        "Start workflow",
+        "Resume"
+      ]
+    },
+    {
+      "id": "lock",
+      "title": "Lock",
+      "svg": "svg/lock.svg",
+      "png": "png/lock.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Password field",
+        "Restricted actions",
+        "Secure proposal"
+      ]
+    },
+    {
+      "id": "eye",
+      "title": "Show / preview",
+      "svg": "svg/eye.svg",
+      "png": "png/eye.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Show password",
+        "Preview proposal",
+        "Preview campaign"
+      ]
+    },
+    {
+      "id": "email-envelope",
+      "title": "Email / envelope",
+      "svg": "svg/email-envelope.svg",
+      "png": "png/email-envelope.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Engage feature",
+        "Email channel",
+        "Contact information"
+      ]
+    },
+    {
+      "id": "attachment-paperclip",
+      "title": "Attachment",
+      "svg": "svg/attachment-paperclip.svg",
+      "png": "png/attachment-paperclip.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Message composer",
+        "Proposal attachments",
+        "Knowledge files"
+      ]
+    },
+    {
+      "id": "logout",
+      "title": "Sign out",
+      "svg": "svg/logout.svg",
+      "png": "png/logout.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Account menu",
+        "Session controls"
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "Research / layers",
+      "svg": "svg/layers.svg",
+      "png": "png/layers.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Research agent",
+        "Knowledge feature",
+        "Source connection"
+      ]
+    },
+    {
+      "id": "handshake",
+      "title": "Close / partnership",
+      "svg": "svg/handshake.svg",
+      "png": "png/handshake.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Close stage",
+        "Partnership outcomes"
+      ]
+    },
+    {
+      "id": "shopping-cart",
+      "title": "Products / shopping cart",
+      "svg": "svg/shopping-cart.svg",
+      "png": "png/shopping-cart.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Product distribution industry card",
+        "Wholesale order"
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "Clock / pending",
+      "svg": "svg/clock.svg",
+      "png": "png/clock.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Waiting state",
+        "Schedule",
+        "Deadline",
+        "Run duration"
+      ]
+    },
+    {
+      "id": "more-menu",
+      "title": "More options",
+      "svg": "svg/more-menu.svg",
+      "png": "png/more-menu.png",
+      "view_box": "0 0 24 24",
+      "stroke_width": 1.8,
+      "default_color": "#ADBC9F",
+      "transparency": true,
+      "screen_placements": [
+        "Table row menu",
+        "Card menu",
+        "Mobile more"
+      ]
+    }
+  ],
+  "validation": {
+    "xml_parse": "passed",
+    "png_alpha_and_dimensions": "passed",
+    "clipping": "passed",
+    "files": [
+      {
+        "id": "overview-home",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          44,
+          468,
+          442
+        ]
+      },
+      {
+        "id": "search-discover",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          64,
+          64,
+          457,
+          457
+        ]
+      },
+      {
+        "id": "users-leads",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          40,
+          70,
+          472,
+          446
+        ]
+      },
+      {
+        "id": "opportunities-binoculars",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          42,
+          61,
+          470,
+          457
+        ]
+      },
+      {
+        "id": "pipeline-kanban",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          55,
+          468,
+          457
+        ]
+      },
+      {
+        "id": "ai-sparkles",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          34,
+          23,
+          510,
+          510
+        ]
+      },
+      {
+        "id": "workflow-nodes",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          29,
+          34,
+          483,
+          478
+        ]
+      },
+      {
+        "id": "campaigns-megaphone",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          66,
+          489,
+          468
+        ]
+      },
+      {
+        "id": "inbox-tray",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          49,
+          55,
+          463,
+          446
+        ]
+      },
+      {
+        "id": "approval-check-circle",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          44,
+          468,
+          468
+        ]
+      },
+      {
+        "id": "proposal-document",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          87,
+          40,
+          425,
+          472
+        ]
+      },
+      {
+        "id": "catalog-box",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          55,
+          40,
+          457,
+          478
+        ]
+      },
+      {
+        "id": "knowledge-book",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          61,
+          468,
+          455
+        ]
+      },
+      {
+        "id": "calendar",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          55,
+          34,
+          457,
+          468
+        ]
+      },
+      {
+        "id": "analytics-bars",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          66,
+          66,
+          468,
+          457
+        ]
+      },
+      {
+        "id": "integrations-plug",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          87,
+          44,
+          425,
+          468
+        ]
+      },
+      {
+        "id": "settings-gear",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          34,
+          40,
+          444,
+          451
+        ]
+      },
+      {
+        "id": "notification-bell",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          87,
+          34,
+          425,
+          479
+        ]
+      },
+      {
+        "id": "shield-security",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          66,
+          34,
+          446,
+          478
+        ]
+      },
+      {
+        "id": "billing-wallet",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          44,
+          446,
+          468
+        ]
+      },
+      {
+        "id": "target-qualification",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          19,
+          19,
+          493,
+          493
+        ]
+      },
+      {
+        "id": "send-outreach",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          34,
+          34,
+          478,
+          478
+        ]
+      },
+      {
+        "id": "database-crm",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          66,
+          34,
+          446,
+          478
+        ]
+      },
+      {
+        "id": "code-services",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          23,
+          44,
+          489,
+          468
+        ]
+      },
+      {
+        "id": "trade-boxes",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          25,
+          34,
+          487,
+          468
+        ]
+      },
+      {
+        "id": "upload",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          55,
+          44,
+          457,
+          468
+        ]
+      },
+      {
+        "id": "download",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          55,
+          44,
+          457,
+          468
+        ]
+      },
+      {
+        "id": "filter",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          66,
+          468,
+          468
+        ]
+      },
+      {
+        "id": "plus",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          66,
+          66,
+          446,
+          446
+        ]
+      },
+      {
+        "id": "edit-pencil",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          42,
+          470,
+          468
+        ]
+      },
+      {
+        "id": "trash",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          55,
+          55,
+          457,
+          478
+        ]
+      },
+      {
+        "id": "external-link",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          66,
+          44,
+          468,
+          446
+        ]
+      },
+      {
+        "id": "chevron-right",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          172,
+          87,
+          361,
+          425
+        ]
+      },
+      {
+        "id": "chevron-down",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          87,
+          172,
+          425,
+          361
+        ]
+      },
+      {
+        "id": "arrow-left",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          108,
+          468,
+          404
+        ]
+      },
+      {
+        "id": "arrow-right",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          108,
+          468,
+          404
+        ]
+      },
+      {
+        "id": "close",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          87,
+          87,
+          425,
+          425
+        ]
+      },
+      {
+        "id": "check",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          66,
+          108,
+          446,
+          393
+        ]
+      },
+      {
+        "id": "warning-triangle",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          23,
+          40,
+          489,
+          468
+        ]
+      },
+      {
+        "id": "info-circle",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          44,
+          468,
+          468
+        ]
+      },
+      {
+        "id": "refresh-retry",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          30,
+          468,
+          482
+        ]
+      },
+      {
+        "id": "pause",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          87,
+          55,
+          425,
+          457
+        ]
+      },
+      {
+        "id": "play",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          108,
+          55,
+          468,
+          457
+        ]
+      },
+      {
+        "id": "lock",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          76,
+          23,
+          436,
+          478
+        ]
+      },
+      {
+        "id": "eye",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          17,
+          98,
+          495,
+          414
+        ]
+      },
+      {
+        "id": "email-envelope",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          34,
+          76,
+          478,
+          436
+        ]
+      },
+      {
+        "id": "attachment-paperclip",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          13,
+          55,
+          478,
+          495
+        ]
+      },
+      {
+        "id": "logout",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          44,
+          489,
+          468
+        ]
+      },
+      {
+        "id": "layers",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          23,
+          34,
+          489,
+          500
+        ]
+      },
+      {
+        "id": "handshake",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          23,
+          87,
+          489,
+          468
+        ]
+      },
+      {
+        "id": "shopping-cart",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          23,
+          44,
+          489,
+          483
+        ]
+      },
+      {
+        "id": "clock",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          44,
+          44,
+          468,
+          468
+        ]
+      },
+      {
+        "id": "more-menu",
+        "size": [
+          512,
+          512
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "content_bounds": [
+          55,
+          215,
+          457,
+          297
+        ]
+      }
+    ],
+    "icons_only_pack": "53 unique names, each supplied in SVG and 512\u00d7512 RGBA PNG; all paths relative to this pack."
+  }
+}

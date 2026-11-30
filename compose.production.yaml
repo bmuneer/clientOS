@@ -1,0 +1,32 @@
+# Place behind an HTTPS load balancer. Set matching HTTPS ALLOWED_ORIGINS and
+# your public hostname in ALLOWED_HOSTS. Never expose development demo mode.
+services:
+  migrate:
+    environment:
+      APP_ENV: production
+      DEMO_MODE: "false"
+      LOCAL_DEMO_PASSWORD: ""
+      COOKIE_SECURE: "true"
+  api:
+    environment:
+      APP_ENV: production
+      DEMO_MODE: "false"
+      LOCAL_DEMO_PASSWORD: ""
+      COOKIE_SECURE: "true"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+  web:
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+  db:
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G

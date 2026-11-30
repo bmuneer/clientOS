@@ -1,0 +1,1741 @@
+{
+  "project": "ClientOS website image assets",
+  "version": "1.0",
+  "scope": "Reusable background and foreground artwork recreated to match the existing ClientOS design concepts, plus shared UI symbols.",
+  "counts": {
+    "main_artwork_pngs": 12,
+    "opaque_backgrounds": 4,
+    "transparent_main_artwork": 8,
+    "unique_ui_icons": 53,
+    "svg_icon_files": 53,
+    "transparent_png_icon_files": 53,
+    "total_image_files": 118,
+    "provider_source_entries": 11,
+    "provider_logo_files": 0
+  },
+  "palette": {
+    "near_black": "#0B0F0E",
+    "panel": "#111916",
+    "elevated_panel": "#17221D",
+    "deep_forest": "#12372A",
+    "forest": "#436850",
+    "emerald": "#5BE3A1",
+    "sage": "#ADBC9F",
+    "off_white": "#F2F7F4"
+  },
+  "main_assets": [
+    {
+      "id": "asset_01",
+      "name": "home-emerald-glow.png",
+      "category": "backgrounds",
+      "placement": "Homepage hero background",
+      "path": "backgrounds/home-emerald-glow.png",
+      "bytes": 1508925,
+      "sha256": "23073af57a61179e1dbe515f871bfa700b5e0d06a3865bb3aca59adba3db6f03",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "color_mode": "RGB",
+      "has_transparency": false,
+      "source_screen": "Home",
+      "routes": [
+        "/"
+      ],
+      "display": "Use as a full-width decorative hero background. Size with cover; keep live text on the darker left area.",
+      "alt": ""
+    },
+    {
+      "id": "asset_02",
+      "name": "auth-ambient-background.png",
+      "category": "backgrounds",
+      "placement": "Sign-in left panel background",
+      "path": "backgrounds/auth-ambient-background.png",
+      "bytes": 1631674,
+      "sha256": "340be4120022789f187b6079bd76ee73be5aca143f8d7f382d23878da63b7857",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "color_mode": "RGB",
+      "has_transparency": false,
+      "source_screen": "Sign in",
+      "routes": [
+        "/sign-in",
+        "/reset-password"
+      ],
+      "display": "Fill the tall authentication artwork panel. Layer the separate orbit asset over this background.",
+      "alt": ""
+    },
+    {
+      "id": "asset_03",
+      "name": "signup-mountain-forest.png",
+      "category": "backgrounds",
+      "placement": "Create-account left-panel landscape",
+      "path": "backgrounds/signup-mountain-forest.png",
+      "bytes": 1749140,
+      "sha256": "6f5e8e531923bc62996206eb6d10bf41ff1eb72b73560716616684de1a5a924c",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "color_mode": "RGB",
+      "has_transparency": false,
+      "source_screen": "Create account",
+      "routes": [
+        "/sign-up",
+        "/verify-email"
+      ],
+      "display": "Use in the tall authentication panel. Keep the landscape anchored at the bottom and live copy in the upper area.",
+      "alt": ""
+    },
+    {
+      "id": "asset_04",
+      "name": "footer-emerald-waves.png",
+      "category": "backgrounds",
+      "placement": "Public website footer and CTA section",
+      "path": "backgrounds/footer-emerald-waves.png",
+      "bytes": 1518204,
+      "sha256": "294c0afc49d3784efa6797126d6c8074326d8e168936a127afa5f4fe36cb0317",
+      "format": "PNG",
+      "width": 2170,
+      "height": 725,
+      "color_mode": "RGB",
+      "has_transparency": false,
+      "source_screen": "Platform and industry solutions",
+      "routes": [
+        "/product",
+        "/solutions/:vertical"
+      ],
+      "display": "Decorative footer or CTA background. Use cover with bottom center positioning.",
+      "alt": ""
+    },
+    {
+      "id": "asset_05",
+      "name": "auth-orbit-overlay.png",
+      "category": "foregrounds",
+      "placement": "Transparent orbital paths behind sign-in feature cards",
+      "path": "foregrounds/auth-orbit-overlay.png",
+      "bytes": 1115332,
+      "sha256": "9bd4051fa667da6644295a1c7cac48b5c3f74c9aeec504039a68730ea6e704f0",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        251
+      ],
+      "fully_transparent_pixels_percent": 84.36,
+      "source_screen": "Sign in",
+      "routes": [
+        "/sign-in",
+        "/reset-password"
+      ],
+      "display": "Transparent decorative overlay. Use contain above the ambient background and below live feature cards. It contains three light nodes and delicate orbital paths.",
+      "alt": ""
+    },
+    {
+      "id": "asset_06",
+      "name": "clientos-symbol.png",
+      "category": "brand",
+      "placement": "Canonical ClientOS faceted C mark",
+      "path": "brand/clientos-symbol.png",
+      "bytes": 428732,
+      "sha256": "498fd91d737c890338c474263223cf7cb9bc429d57666c9db1ab6af9d2a74fa8",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 79.259,
+      "source_screen": "Overview / shared app header",
+      "routes": [
+        "shared branding"
+      ],
+      "display": "Canonical faceted C symbol. Use contain; retain the provided transparent margin.",
+      "alt": "ClientOS"
+    },
+    {
+      "id": "asset_07",
+      "name": "clientos-wordmark.png",
+      "category": "brand",
+      "placement": "ClientOS logo lockup for headers and footers",
+      "path": "brand/clientos-wordmark.png",
+      "bytes": 372673,
+      "sha256": "7e7cb29c47a8ce559d6d3d8215ed6defd59a8706c73c3ddcf554812ad63c4014",
+      "format": "PNG",
+      "width": 2172,
+      "height": 724,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 82.648,
+      "source_screen": "Overview / shared app header",
+      "routes": [
+        "shared branding"
+      ],
+      "display": "Horizontal C symbol and ClientOS wordmark for dark headers and footers. The off-white lettering is intended for a dark surface.",
+      "alt": "ClientOS"
+    },
+    {
+      "id": "asset_08",
+      "name": "home-product-preview.png",
+      "category": "foregrounds",
+      "placement": "Homepage hero product-preview illustration",
+      "path": "foregrounds/home-product-preview.png",
+      "bytes": 1428402,
+      "sha256": "7fa3b462b5ffedd404638c4e05dbd8f0ff403575d9b3adcd120a07a031e8e87d",
+      "format": "PNG",
+      "width": 1774,
+      "height": 887,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 30.776,
+      "source_screen": "Home",
+      "routes": [
+        "/"
+      ],
+      "display": "Marketing product-preview illustration. Use contain. Labels, fictional companies, and sample counts are baked into this PNG. Build actual application controls as live interface elements.",
+      "alt": "ClientOS demo showing prospects, agent activity, and drafts awaiting review."
+    },
+    {
+      "id": "asset_09",
+      "name": "catalog-document-stack.png",
+      "category": "catalog",
+      "placement": "Document extraction service illustration",
+      "path": "catalog/catalog-document-stack.png",
+      "bytes": 689000,
+      "sha256": "0e120cb53d2da351bac4e5ca82e257d64c383b95e07c6c6b8feec71654ab996f",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 69.676,
+      "source_screen": "Catalog",
+      "routes": [
+        "/app/catalog"
+      ],
+      "display": "Transparent illustration for the Document extraction service card. Use contain without cropping.",
+      "alt": "A stack of cream and sage documents."
+    },
+    {
+      "id": "asset_10",
+      "name": "catalog-laptop.png",
+      "category": "catalog",
+      "placement": "Automation retainer illustration",
+      "path": "catalog/catalog-laptop.png",
+      "bytes": 618865,
+      "sha256": "3cfb46ceeb214757017b39567dbd7ce3cb36ed1ff3696c7f27811e3dd2c3bec6",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 71.648,
+      "source_screen": "Catalog",
+      "routes": [
+        "/app/catalog"
+      ],
+      "display": "Transparent illustration for the Automation retainer card. Use contain without cropping.",
+      "alt": "An open sage-gray laptop with a blank screen."
+    },
+    {
+      "id": "asset_11",
+      "name": "catalog-desk-organizer.png",
+      "category": "catalog",
+      "placement": "Wholesale desk accessories illustration",
+      "path": "catalog/catalog-desk-organizer.png",
+      "bytes": 834028,
+      "sha256": "af68463f103a938058365f3166addadae616afff6b43a3acb375023681f6dfbd",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 66.196,
+      "source_screen": "Catalog",
+      "routes": [
+        "/app/catalog"
+      ],
+      "display": "Transparent illustration for the Wholesale desk accessories card. Use contain without cropping.",
+      "alt": "A sage desk organizer with a pen cup, tray, and upright compartments."
+    },
+    {
+      "id": "asset_12",
+      "name": "catalog-shipping-container.png",
+      "category": "catalog",
+      "placement": "Import sourcing support illustration",
+      "path": "catalog/catalog-shipping-container.png",
+      "bytes": 1232629,
+      "sha256": "01473a8de297e0bae350bb551764a4ff533a23595c2a6599747afaea76d256e5",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        254
+      ],
+      "fully_transparent_pixels_percent": 69.435,
+      "source_screen": "Catalog",
+      "routes": [
+        "/app/catalog"
+      ],
+      "display": "Transparent illustration for the Import sourcing support card. Use contain without cropping; this source image is landscape.",
+      "alt": "A closed sage-gray shipping container."
+    }
+  ],
+  "icons": {
+    "manifest": "icons/icon-manifest.json",
+    "preferred_format": "SVG",
+    "png_size": [
+      512,
+      512
+    ],
+    "notes": "Original geometric UI icons with a 24-unit viewBox, 1.8-unit rounded stroke, no background, and sage default color. Inline SVG can inherit currentColor."
+  },
+  "provider_logos": {
+    "manifest": "providers/provider-manifest.json",
+    "readme": "providers/README.txt",
+    "included_logo_files": 0,
+    "source_entries": 11,
+    "status": "Official source links supplied; logo binaries could not be downloaded in this session."
+  },
+  "provenance": {
+    "main_artwork": "Created with image generation using the existing ClientOS screen concepts as references. These are recreations, not pixel-identical extracted layers.",
+    "ui_icons": "Original SVG geometry, with 512-pixel transparent PNG exports.",
+    "brand": "The faceted open-right C from the app screens is used consistently as the canonical mark.",
+    "provider_logos": "Third-party logos were not recreated with image generation."
+  },
+  "usage_notes": [
+    "Background images contain no baked-in page headings, buttons, or form controls.",
+    "The homepage product preview intentionally contains a static demonstration interface and fictional sample data.",
+    "Foreground PNGs preserve genuine alpha transparency. Do not flatten them onto a solid background before placing them in the site.",
+    "The wordmark uses off-white letters and is intended for a dark surface.",
+    "The palette records the ClientOS design tokens; dimensions are measured from the delivered files. Prompt aspect ratios were creative targets.",
+    "The HTML gallery is a local asset index. Extract the ZIP before opening index.html."
+  ],
+  "image_files": [
+    {
+      "path": "backgrounds/home-emerald-glow.png",
+      "bytes": 1508925,
+      "sha256": "23073af57a61179e1dbe515f871bfa700b5e0d06a3865bb3aca59adba3db6f03",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "color_mode": "RGB",
+      "has_transparency": false
+    },
+    {
+      "path": "backgrounds/auth-ambient-background.png",
+      "bytes": 1631674,
+      "sha256": "340be4120022789f187b6079bd76ee73be5aca143f8d7f382d23878da63b7857",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "color_mode": "RGB",
+      "has_transparency": false
+    },
+    {
+      "path": "backgrounds/signup-mountain-forest.png",
+      "bytes": 1749140,
+      "sha256": "6f5e8e531923bc62996206eb6d10bf41ff1eb72b73560716616684de1a5a924c",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "color_mode": "RGB",
+      "has_transparency": false
+    },
+    {
+      "path": "backgrounds/footer-emerald-waves.png",
+      "bytes": 1518204,
+      "sha256": "294c0afc49d3784efa6797126d6c8074326d8e168936a127afa5f4fe36cb0317",
+      "format": "PNG",
+      "width": 2170,
+      "height": 725,
+      "color_mode": "RGB",
+      "has_transparency": false
+    },
+    {
+      "path": "foregrounds/auth-orbit-overlay.png",
+      "bytes": 1115332,
+      "sha256": "9bd4051fa667da6644295a1c7cac48b5c3f74c9aeec504039a68730ea6e704f0",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        251
+      ],
+      "fully_transparent_pixels_percent": 84.36
+    },
+    {
+      "path": "brand/clientos-symbol.png",
+      "bytes": 428732,
+      "sha256": "498fd91d737c890338c474263223cf7cb9bc429d57666c9db1ab6af9d2a74fa8",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 79.259
+    },
+    {
+      "path": "brand/clientos-wordmark.png",
+      "bytes": 372673,
+      "sha256": "7e7cb29c47a8ce559d6d3d8215ed6defd59a8706c73c3ddcf554812ad63c4014",
+      "format": "PNG",
+      "width": 2172,
+      "height": 724,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 82.648
+    },
+    {
+      "path": "foregrounds/home-product-preview.png",
+      "bytes": 1428402,
+      "sha256": "7fa3b462b5ffedd404638c4e05dbd8f0ff403575d9b3adcd120a07a031e8e87d",
+      "format": "PNG",
+      "width": 1774,
+      "height": 887,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 30.776
+    },
+    {
+      "path": "catalog/catalog-document-stack.png",
+      "bytes": 689000,
+      "sha256": "0e120cb53d2da351bac4e5ca82e257d64c383b95e07c6c6b8feec71654ab996f",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 69.676
+    },
+    {
+      "path": "catalog/catalog-laptop.png",
+      "bytes": 618865,
+      "sha256": "3cfb46ceeb214757017b39567dbd7ce3cb36ed1ff3696c7f27811e3dd2c3bec6",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 71.648
+    },
+    {
+      "path": "catalog/catalog-desk-organizer.png",
+      "bytes": 834028,
+      "sha256": "af68463f103a938058365f3166addadae616afff6b43a3acb375023681f6dfbd",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 66.196
+    },
+    {
+      "path": "catalog/catalog-shipping-container.png",
+      "bytes": 1232629,
+      "sha256": "01473a8de297e0bae350bb551764a4ff533a23595c2a6599747afaea76d256e5",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        254
+      ],
+      "fully_transparent_pixels_percent": 69.435
+    },
+    {
+      "path": "icons/overview-home.svg",
+      "bytes": 389,
+      "sha256": "b430c5659662b6ca95e665c0755237cf790a8cbab978346f9b03ffd58f80c3fd",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/overview-home.png",
+      "bytes": 6872,
+      "sha256": "71fd0821f0f559319db804d70f4926ace098fbd25916cf0c0dbaf886ed8764ec",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 77.533
+    },
+    {
+      "path": "icons/search-discover.svg",
+      "bytes": 391,
+      "sha256": "fe9f92378c7e33cdab7e97a60b1d7ad3a4e87e13e35fb0f3b1b2ffacd75844d4",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/search-discover.png",
+      "bytes": 15099,
+      "sha256": "a1ecd2e0964547ce707513829db959dd2df53426b1f1e26a02b8b73a28df0b5f",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 84.361
+    },
+    {
+      "path": "icons/users-leads.svg",
+      "bytes": 459,
+      "sha256": "e937c50127594514b587b527a3c9f08c72d4762117023017bb7a70b663ff39a8",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/users-leads.png",
+      "bytes": 19886,
+      "sha256": "e008d0c2878446788c292868905538e0705d0fe540dfde754c4857499d503736",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 79.751
+    },
+    {
+      "path": "icons/opportunities-binoculars.svg",
+      "bytes": 531,
+      "sha256": "e002045a373f9017b3a4e7a138fc9d11648ec9bea72d58c3b48e471388b711db",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/opportunities-binoculars.png",
+      "bytes": 21585,
+      "sha256": "e7bee949e4415fbaca7e8d0d11c7dc06add0dbfc740ed6bf24b51f837901c4c1",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 70.796
+    },
+    {
+      "path": "icons/pipeline-kanban.svg",
+      "bytes": 457,
+      "sha256": "123d5f005c2d3aa1022cff07cedba3f32c255445a8c8c93dafd5c8ed3e693287",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/pipeline-kanban.png",
+      "bytes": 9964,
+      "sha256": "b5b968e9f7269762c1ef79652a0cfaf53a78395b7bae8c29eeea7b314d3c48aa",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 64.0
+    },
+    {
+      "path": "icons/ai-sparkles.svg",
+      "bytes": 483,
+      "sha256": "378f889a12ec5ba13f656c760d4113f5df21db6c131eb2fe8c44de6288d8557c",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/ai-sparkles.png",
+      "bytes": 20773,
+      "sha256": "33a666ebd74e557e981f4118b0853c9e2346a911de71770a37bbb57b655442bd",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 74.363
+    },
+    {
+      "path": "icons/workflow-nodes.svg",
+      "bytes": 524,
+      "sha256": "6b249fd9d9f994dcc1e5152cc5ad87888d394d50fe5ab21e328ca72829f45ec8",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/workflow-nodes.png",
+      "bytes": 10281,
+      "sha256": "342a6090ab9e2313dbb34ec1db61e9a43b29b201c0939be5ab74b78451245d14",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 72.665
+    },
+    {
+      "path": "icons/campaigns-megaphone.svg",
+      "bytes": 403,
+      "sha256": "82b8bb19dacc910324285e01a9267f805d3a39dd2d28ff6dfd6bec1cd01acd56",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/campaigns-megaphone.png",
+      "bytes": 8960,
+      "sha256": "d38b6920b3a74f6ad1386c87d46a914b1ff8a83906ede246f80cc0b7038b40ed",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 74.071
+    },
+    {
+      "path": "icons/inbox-tray.svg",
+      "bytes": 392,
+      "sha256": "c5074cb4602cc28e984cf345c1f80d20aea4cd75d3808d91f9258ed12a64c921",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/inbox-tray.png",
+      "bytes": 7343,
+      "sha256": "304e5cc34f8bf2dd327d0e9e3ca0614f2b6c39a5d6404d9b8d0a77cea1b42dcb",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 73.565
+    },
+    {
+      "path": "icons/approval-check-circle.svg",
+      "bytes": 407,
+      "sha256": "c609637650e84426a8d4b59bff0f62bdc5cc9d03d2dfc799e697427226218313",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/approval-check-circle.png",
+      "bytes": 21863,
+      "sha256": "1b7030e448e3f1f2d3900c950a73ccfae1a25054e0c0df7bd20bb191d4f44b67",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 77.031
+    },
+    {
+      "path": "icons/proposal-document.svg",
+      "bytes": 394,
+      "sha256": "df67fc42d4c608b46f017377ada03e97fd5ab6b099c2afb5152def15e5ab041e",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/proposal-document.png",
+      "bytes": 6236,
+      "sha256": "299357293696504ce29bdda7c845815e97881ef3bfad4e979623fc008bbbf69c",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 72.665
+    },
+    {
+      "path": "icons/catalog-box.svg",
+      "bytes": 422,
+      "sha256": "f2ebcccdedef4e82a5b9b9d4515244f69bf9a72eb92609a754b06ebc91ecd15e",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/catalog-box.png",
+      "bytes": 15988,
+      "sha256": "c2da58e3d984e9de9034a367a617f17d7e34303ad959ef5d8f6cabceaaf766c4",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 71.254
+    },
+    {
+      "path": "icons/knowledge-book.svg",
+      "bytes": 470,
+      "sha256": "390387c8a7df26cbc6eb2ece193e3c74be7d8e511ccd939c49ee115cd6e960eb",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/knowledge-book.png",
+      "bytes": 11852,
+      "sha256": "4788c13b934267e532a1ccd25e38f22359ef21d183c08ebdb646e64957573cce",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 71.351
+    },
+    {
+      "path": "icons/calendar.svg",
+      "bytes": 458,
+      "sha256": "1df97f83d0f073553bdd572fb4d03e4225b97c430df4d9f07569564c13b8ce52",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/calendar.png",
+      "bytes": 12382,
+      "sha256": "d9db91bdd0195e4b4f4394fdc3d4fe5a84441b18b88473487e7ce8af6dcf17a0",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 68.222
+    },
+    {
+      "path": "icons/analytics-bars.svg",
+      "bytes": 371,
+      "sha256": "b2d9a989e1aafc9cbb08b9f83fc1cdb49dfc3ec93005825ffdd0fd523b9d95f9",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/analytics-bars.png",
+      "bytes": 5520,
+      "sha256": "53d4aecc993e3a684b52c4cd2b49f2a63238dd3c84c6574ef7ed09d589dc8028",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 83.286
+    },
+    {
+      "path": "icons/integrations-plug.svg",
+      "bytes": 400,
+      "sha256": "b5192c3934b804f711112007f6a54bfcb88bc5e75b2445e2939a983d761c9545",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/integrations-plug.png",
+      "bytes": 10085,
+      "sha256": "19ac227f6dd693223f47ce68e1291fa9319a53c74d914187a334067ab4c1d1e0",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 83.572
+    },
+    {
+      "path": "icons/settings-gear.svg",
+      "bytes": 528,
+      "sha256": "b88c62141100aed809b8d817d17d7cf7cd9ee9320a58bc032c77f89a2a0712af",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/settings-gear.png",
+      "bytes": 23945,
+      "sha256": "3cec4604885259e5403c94b7a17733647a25745eb017b8f07a8df4b8cc9cb60f",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 72.656
+    },
+    {
+      "path": "icons/notification-bell.svg",
+      "bytes": 427,
+      "sha256": "e4c893e314b00e70c57773fb18561a330a9361b09ac0643ef4baaae9dbd32764",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/notification-bell.png",
+      "bytes": 13070,
+      "sha256": "4df1cc6a6793928628e8c2cb9d026681d66860cb83cb4c2d155c1de9186d1f72",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 81.607
+    },
+    {
+      "path": "icons/shield-security.svg",
+      "bytes": 436,
+      "sha256": "ffa44e6c9153c519f55822379a35cc2fd63d17948e47cf2186168f7cbb6da3d1",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/shield-security.png",
+      "bytes": 17565,
+      "sha256": "881620b48bbc97ff332a097e856c7bd4ced6efef1aac1d45170e1449e43c9dd4",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 78.264
+    },
+    {
+      "path": "icons/billing-wallet.svg",
+      "bytes": 422,
+      "sha256": "e6a03075859ef266d0f7e163d44db7b7a2451cbcfb223f8d433374f1be525dc0",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/billing-wallet.png",
+      "bytes": 7657,
+      "sha256": "0f3af18491089e96029a4a20f7669d871772867cc75559b0a971c9577fde6248",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 69.482
+    },
+    {
+      "path": "icons/target-qualification.svg",
+      "bytes": 452,
+      "sha256": "f225e94926372cfd111c5aab62a10e7742787207e867b5f6cd1f85b84d78033f",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/target-qualification.png",
+      "bytes": 22427,
+      "sha256": "3e903d87ee64b4c1c2462171ecbc16c8203453588789f3e18e473d7b82a9e802",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 75.578
+    },
+    {
+      "path": "icons/send-outreach.svg",
+      "bytes": 387,
+      "sha256": "5c0a51f32065cb9e9d03dd9e6bb2c13a241b83a0691a10d8bb93442dc4298024",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/send-outreach.png",
+      "bytes": 16025,
+      "sha256": "d649652c8730e632f7a059b10f9b92a2c1f4a0e4150ec0a8163e457c4d66b140",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 78.022
+    },
+    {
+      "path": "icons/database-crm.svg",
+      "bytes": 437,
+      "sha256": "d7312d31ce4912ba708e8e51eea876e35bea33298ce3abd759efab0d3536de4d",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/database-crm.png",
+      "bytes": 18397,
+      "sha256": "d2aa214661695be5bbeb4080582bf67f8191e33eb401f2527a9acfa1ce1f3a03",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 70.576
+    },
+    {
+      "path": "icons/code-services.svg",
+      "bytes": 365,
+      "sha256": "b6f3fce5c8bf0191bc3e686a11ee86c0f109d1734f5cdc60081005ca0df2eda6",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/code-services.png",
+      "bytes": 11396,
+      "sha256": "f9cbed7cc64bd8284749efca5b70d4056edf7ee60075617691c7f507b0ff04f7",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 82.61
+    },
+    {
+      "path": "icons/trade-boxes.svg",
+      "bytes": 576,
+      "sha256": "36d1c5d29e1ae5a512721dc7b0967e40670c7804f908c5c154b3d3e1c7a875b9",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/trade-boxes.png",
+      "bytes": 16334,
+      "sha256": "be17b327b455885575a9d0bc467755ad35705b03dbd22f03e56319e79d15f3b0",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 61.74
+    },
+    {
+      "path": "icons/upload.svg",
+      "bytes": 341,
+      "sha256": "95d7acc2c13fc36f5de2f277f24de9e9dc2c5f400b1ceee869265cc6edfde3f1",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/upload.png",
+      "bytes": 6756,
+      "sha256": "2a05aabdd1fb8b026c1366ad15fb91702189b47beb973a146ae5c29dfc837079",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 81.297
+    },
+    {
+      "path": "icons/download.svg",
+      "bytes": 348,
+      "sha256": "ea2fd276258afa35f77407851cdc98f506c8273a9cf5e8316b4405ac1e6eb02b",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/download.png",
+      "bytes": 6851,
+      "sha256": "c9c3808a86a1a6f6ce4c113eb8b6ae9504b0d2c279b34403a6bc02177176a773",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 81.998
+    },
+    {
+      "path": "icons/filter.svg",
+      "bytes": 334,
+      "sha256": "9f05ec5cc8ec3f345b32360b8c5967d768edc82ae27cd415a91e4dc2dd540f21",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/filter.png",
+      "bytes": 6327,
+      "sha256": "e8342f3358e37ccc3cc5fb6137e64223a7e397eb65f0ee1532eb7c5424340d6c",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 81.307
+    },
+    {
+      "path": "icons/plus.svg",
+      "bytes": 315,
+      "sha256": "b810a140f97e16a05fd53b1e34e4a04a547f15c729d198e99714b4e7b4fed6d4",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/plus.png",
+      "bytes": 4407,
+      "sha256": "5e0a86cfe9ad1735fda1787946d5e32e3adffe183a3093b4e41557ab221cb4dd",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 89.255
+    },
+    {
+      "path": "icons/edit-pencil.svg",
+      "bytes": 406,
+      "sha256": "54ea5f8756adc3e8deb1e4b27dcd18a1107dd9eba5505be05e564dcbcde2e3e4",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/edit-pencil.png",
+      "bytes": 9717,
+      "sha256": "7f47a8971586a1d7eee034a82c0ea3a54cdb77d4326d4541c376cbb46108e434",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 79.432
+    },
+    {
+      "path": "icons/trash.svg",
+      "bytes": 369,
+      "sha256": "15f5708e414b4327bca357a21d56186aaa9c5a66dfe3fd25aae6b15e815326c7",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/trash.png",
+      "bytes": 10014,
+      "sha256": "a2751f30b561e1c53e6605b27072732a6cb1b2779cfc2c8de166d22949a3ea31",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 72.737
+    },
+    {
+      "path": "icons/external-link.svg",
+      "bytes": 369,
+      "sha256": "16c8ffdef35e7f77bf4f1631a3093f3d0c5f861519ebf04afe19e827c5f28354",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/external-link.png",
+      "bytes": 6858,
+      "sha256": "911dbd0f1d6d17272e99781053692874c4cbda150626fc61659fcd419aded0e3",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 77.011
+    },
+    {
+      "path": "icons/chevron-right.svg",
+      "bytes": 339,
+      "sha256": "84d2c4cf1a6fc2e91b045695b060ee924ff74c00b86a87f379e4081ab06beb49",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/chevron-right.png",
+      "bytes": 4948,
+      "sha256": "9685a103ee09c22c5ea31c782af6cb5d03b4a7dc7c3ad7b9ab1a3536c40a486b",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 93.178
+    },
+    {
+      "path": "icons/chevron-down.svg",
+      "bytes": 336,
+      "sha256": "62de439358bc33b618e2ea38bac5f97fa83813df1d02589b768cc2e5b13cdca8",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/chevron-down.png",
+      "bytes": 4935,
+      "sha256": "eaa3e0f55baf1969dd9a12e13547dc736b6da01f034777aa5819dbfb6ad12acb",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 93.177
+    },
+    {
+      "path": "icons/arrow-left.svg",
+      "bytes": 339,
+      "sha256": "6775d422580f5544b1183921f1f287e6678db0fa3c632801c07eee10b91a7fa7",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/arrow-left.png",
+      "bytes": 5192,
+      "sha256": "96d682e9782e3452f2168870a7310071f871ea0e678995d408b78732bc0817fe",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 88.494
+    },
+    {
+      "path": "icons/arrow-right.svg",
+      "bytes": 342,
+      "sha256": "1b696f059730acb215302a57f1c1a03d117167a3d6146ad05f944bab7fd807a6",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/arrow-right.png",
+      "bytes": 5181,
+      "sha256": "8c10db2674291e2b36e69d7dddb61f5bd2aacbf9562e62b2e781e72b85073e52",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 88.494
+    },
+    {
+      "path": "icons/close.svg",
+      "bytes": 323,
+      "sha256": "5bda2c79daa43d9a053cf33c77eba1043e46f2b10b459736c4d165873dbd4d96",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/close.png",
+      "bytes": 6609,
+      "sha256": "7d4f8feec7b0095243abf72140c1aebc0d915796fae79228693d264691c4beab",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 86.693
+    },
+    {
+      "path": "icons/check.svg",
+      "bytes": 321,
+      "sha256": "b9c3660fc6771385b3bbe52f2bf2e4c5ad59eb28191bfec8d74d1f59b38db4bc",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/check.png",
+      "bytes": 10128,
+      "sha256": "3f6e695eddd36c5c304b4b16fc12344a5f42253c7ee788de3774a3bed0ec5671",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 92.029
+    },
+    {
+      "path": "icons/warning-triangle.svg",
+      "bytes": 381,
+      "sha256": "34438f54f8521f2b881f93c521ed67153f19903c26e99ded834e4f0805580140",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/warning-triangle.png",
+      "bytes": 19077,
+      "sha256": "95d2a30e04e0086679d872b9d6b6d1073fc0f0fb57881bba99a94aaf3df28e6b",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 77.658
+    },
+    {
+      "path": "icons/info-circle.svg",
+      "bytes": 371,
+      "sha256": "e4618fa4d8119e478938015bd9591e4bcd079f737f2b18d5c36830ff44ae7977",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/info-circle.png",
+      "bytes": 20335,
+      "sha256": "643facd75199864acef76292c19a7679920dbc4e34c056ceadbe7681875a0181",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 78.883
+    },
+    {
+      "path": "icons/refresh-retry.svg",
+      "bytes": 403,
+      "sha256": "e268b6d57bffa50fe939e937b2a8cf95f41f66266856f967307e03afdadb13b3",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/refresh-retry.png",
+      "bytes": 16231,
+      "sha256": "ffd1c871859800b05a9b0ffc1eef7d731d7dbde18303f40112a7c2358f5241da",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 79.516
+    },
+    {
+      "path": "icons/pause.svg",
+      "bytes": 394,
+      "sha256": "20dfde1b8b430dcd6fe13375c39b7abefcb54faa6d6af2982fad60f32eecad96",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/pause.png",
+      "bytes": 5358,
+      "sha256": "3333fc1fbb9b41a966bba3b06d6abb6bc217a41e727b5f7d616bb2b231909b9c",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 73.64
+    },
+    {
+      "path": "icons/play.svg",
+      "bytes": 331,
+      "sha256": "9905d656a6a58f2b0deee75438acafe829b2dfbf4a25f0a80079c4c078cdf658",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/play.png",
+      "bytes": 14450,
+      "sha256": "7494bbfe148ae789330f40b163d2748d07516820b7af44504e461ce84b24e49c",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 83.647
+    },
+    {
+      "path": "icons/lock.svg",
+      "bytes": 390,
+      "sha256": "573651f4dd5f39621aa5f199018b670709feba6a5a7813a90d752074dbad854d",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/lock.png",
+      "bytes": 11047,
+      "sha256": "ce13642233a3728914354dfb8c53f3a3034463b2c26a15b043768e309dae0775",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 76.358
+    },
+    {
+      "path": "icons/eye.svg",
+      "bytes": 410,
+      "sha256": "00b6a57613e040de80e1605b8de6efbe79bc362296ab50571f9479ec72988917",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/eye.png",
+      "bytes": 22063,
+      "sha256": "4c75d968cf5872084698ef8152184f3ae206d971ddffa5add0e8a668a815c8aa",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 77.578
+    },
+    {
+      "path": "icons/email-envelope.svg",
+      "bytes": 401,
+      "sha256": "201e49b38012e464f90e055add8adf4e547b2908c671fa28794fac5011757395",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/email-envelope.png",
+      "bytes": 8001,
+      "sha256": "82a64d2846d122f4f48d1daeaa266fc5476edb58a997f31eabf7de7f27ea5619",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 72.089
+    },
+    {
+      "path": "icons/attachment-paperclip.svg",
+      "bytes": 456,
+      "sha256": "a2537e859b603da935b5e9b1c384a7d6485847e530a7cf550d0716828ac78e16",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/attachment-paperclip.png",
+      "bytes": 16883,
+      "sha256": "cd525b6a66e6fec85852fca63920a3b95c1c3c61cbb6c0e3c9f410796dcfff37",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 72.879
+    },
+    {
+      "path": "icons/logout.svg",
+      "bytes": 341,
+      "sha256": "4bcd2550d473b079ccdaa0842a556acb1b40f807874b2017079b15c172e87f88",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/logout.png",
+      "bytes": 6672,
+      "sha256": "fbfe4a25ce3943716709bf24d2c7672b74a26a8ed536091a9f79e00f896582a5",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 80.296
+    },
+    {
+      "path": "icons/layers.svg",
+      "bytes": 379,
+      "sha256": "e976758a3acd940fe3d6f5d9315b01f51df8cc2f574fa2a3281d40af08e1e218",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/layers.png",
+      "bytes": 11208,
+      "sha256": "1c584e70d6c02984d2c126f1949aaf7e137ed79be5c356d402845ce330c42b48",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 70.462
+    },
+    {
+      "path": "icons/handshake.svg",
+      "bytes": 438,
+      "sha256": "8274c2852f6b124f7e333d95106e363004a34adc499fc4356aa059177d161cfd",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/handshake.png",
+      "bytes": 16202,
+      "sha256": "e9bb252372a309e7122254363fdd6fe47461d72787fbeb6808de868928426663",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 70.268
+    },
+    {
+      "path": "icons/shopping-cart.svg",
+      "bytes": 438,
+      "sha256": "6218236358aecb605dfdfa574391b4e6941d7ddccb56554eeab5a1eba6a0674e",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/shopping-cart.png",
+      "bytes": 10382,
+      "sha256": "d81fa0572eec9ddfcc2c710410ac0aea75124cf55e66c3aa690afbdf06079770",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 76.306
+    },
+    {
+      "path": "icons/clock.svg",
+      "bytes": 360,
+      "sha256": "adf7cb7dd1a8e8cab9bbb79ac8fa87cd9a519adc87804476d4bc19fc378932e0",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/clock.png",
+      "bytes": 20399,
+      "sha256": "ad2bff06e2954cd69395ac42cd83abff3ccbe7932184fe068ef89fbce308bc26",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 78.004
+    },
+    {
+      "path": "icons/more-menu.svg",
+      "bytes": 402,
+      "sha256": "6f30e9be47539016b89805e7529b34573b39b393e80597a67a6ee57e9c21e898",
+      "format": "SVG",
+      "view_box": "0 0 24 24",
+      "has_transparency": true
+    },
+    {
+      "path": "icons/png/more-menu.png",
+      "bytes": 5185,
+      "sha256": "aa92d3cbba92d0e54435c032d2be0db759965db97caf9fac4ec5ee1d57f4e6ab",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "color_mode": "RGBA",
+      "has_transparency": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fully_transparent_pixels_percent": 93.923
+    }
+  ],
+  "validation": {
+    "image_count_checked": true,
+    "main_png_dimensions_measured": true,
+    "main_png_alpha_checked": true,
+    "file_sha256_included": true,
+    "sample_alpha_compositing_review": {
+      "method": "Inkscape rendering of the unchanged PNGs over dark and light backgrounds",
+      "assets": [
+        "brand/clientos-wordmark.png",
+        "catalog/catalog-document-stack.png",
+        "catalog/catalog-desk-organizer.png",
+        "catalog/catalog-shipping-container.png"
+      ],
+      "result": "Clean placement; no material edge or transparency issue seen at the inspected display sizes. Off-white wordmark intended for dark surfaces."
+    },
+    "gallery_relative_references_checked": 203,
+    "gallery_javascript_syntax_checked": true
+  }
+}

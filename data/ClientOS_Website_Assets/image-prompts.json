@@ -1,0 +1,115 @@
+{
+  "purpose": "Reproduction notes for the 12 main images; referenced screen concepts remain separate from this asset pack.",
+  "assets": [
+    {
+      "id": "asset_01",
+      "output": "backgrounds/home-emerald-glow.png",
+      "transparent_background": false,
+      "reference_roles": [
+        "Home concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Extract and extend ONLY the atmospheric background behind the homepage hero. Wide landscape 16:9 composition at high resolution. Near-black base with a broad very soft deep-emerald illumination in the upper center and right, subtle fine grain, a few tiny dim green particles like those visible behind the reference's hero, quiet darker lower edges. The left half must have a calm low-contrast area for live headline text. Remove the navigation, headline, UI preview, all cards, icons, buttons, borders, and footer. Fill the whole image with the clean underlying background. Opaque image. No text, no logo, no objects, no landscape, no visible rectangular panels."
+    },
+    {
+      "id": "asset_02",
+      "output": "backgrounds/auth-ambient-background.png",
+      "transparent_background": false,
+      "reference_roles": [
+        "Sign in concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Extract and recreate ONLY the clean background of the LEFT sign-in panel, filling a tall portrait 2:3 canvas. The design is a deep forest-green and near-black atmospheric field with a large subtle smooth curved emerald form entering the upper-right corner, another broad curved softly lit form entering the bottom-left corner, delicate grain and restrained dark gradients. Leave broad open dark center and upper-middle negative space for live heading and cards. Remove ALL logos, text, cards, icons, orbit lines, bright dots, and the entire right sign-in form. No UI and no foreground elements. Opaque background asset only. Preserve the understated sculptural curves of the reference."
+    },
+    {
+      "id": "asset_03",
+      "output": "backgrounds/signup-mountain-forest.png",
+      "transparent_background": false,
+      "reference_roles": [
+        "Create account concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Recreate ONLY the illustrated landscape and dark forest-green background from the LEFT signup panel as a standalone tall portrait 2:3 background. Keep the top approximately 60 percent mostly empty deep dark-green atmosphere, with subtle texture suitable for white live copy. In the lower40percent, match the reference's angular polygonal mountain ridges, layered dark pine silhouettes, muted sage-lit mountain facets, soft pale-green valley glow, and the slim reflective winding river running across the valley at the bottom. Premium editorial low-poly illustration, quiet and sophisticated. No sun disk, no people, no buildings, no stars. Remove all logos, text, checklist numbers, icons, cards, inputs and right-hand form. Opaque edge-to-edge background, no border."
+    },
+    {
+      "id": "asset_04",
+      "output": "backgrounds/footer-emerald-waves.png",
+      "transparent_background": false,
+      "reference_roles": [
+        "Platform and industry solutions concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Recreate ONLY the broad layered dark forest-green waves that appear along the bottom of the reference platform page. Standalone very wide landscape banner about3:1 aspect. Near-black upper two-thirds with a barely perceptible emerald center glow, and two or three large smooth flowing dark-green wave layers entering from both lower corners and sweeping low across the bottom, echoing the reference. Restrained fine-grain surface, rich shadows, soft muted emerald edge illumination. Keep center clear and dark enough for live white heading and green button. Remove ALL text, logos, cards, icons, tabs, buttons and fine UI lines. Opaque banner asset only, no transparency, no extra frame."
+    },
+    {
+      "id": "asset_05",
+      "output": "foregrounds/auth-orbit-overlay.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Sign in concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Isolate and reconstruct ONLY the thin glowing emerald orbital paths from the LEFT login illustration as a transparent foreground overlay. Tall portrait2:3 canvas. Two elegant intertwined elliptical curves slope gently through the central and lower area, with three small luminous mint nodes on the paths, echoing the Discover / Research / Engage positions in the original. Keep lines delicate, clean, softly luminous; halos modest and semitransparent. No cards, text, symbols, background gradients, corner shapes, or any UI. All empty space between and outside the curves must be genuinely transparent alpha, not black, white or a drawn checkerboard. Entire path remains within canvas with comfortable transparent margin. One coherent orbital motif only."
+    },
+    {
+      "id": "asset_06",
+      "output": "brand/clientos-symbol.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Overview / shared app header concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Extract and enlarge ONLY the geometric emerald C symbol located at the very top-left beside ClientOS in the reference dashboard. Use it as the canonical brand mark. A clean angular hexagonal open-right letter C built from connected folded polygon facets, mint-emerald light upper faces and darker green lower faces. Preserve its proportions and straightforward vector-like geometry. Center this single symbol on a square canvas with generous 20percent transparent padding. Sharp clean edge, flat geometric facets, subtle color differentiation, no bevel, no glass, no glow, no extrusion, no drop shadow, no text or wordmark. Genuine transparent background and transparent inner opening."
+    },
+    {
+      "id": "asset_07",
+      "output": "brand/clientos-wordmark.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Approved ClientOS C symbol generated for this pack",
+        "Overview / shared app header concept screen"
+      ],
+      "prompt": "Reference1 is the approved standalone ClientOS C symbol; preserve that exact open-right faceted C geometry and mint/forest facet arrangement. Reference2 is the dashboard screen, used ONLY for the ClientOS lettering and horizontal lockup proportions. Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Extract and recreate ONLY the full ClientOS logo lockup from the top-left of the dashboard. One horizontal mark: the same mint/emerald faceted hexagonal C symbol on the left, and exact text \"ClientOS\" in clean off-white #F2F7F4 modern sans-serif medium/semibold on its right. Maintain generous space between symbol and text and the original letter-case. Use a wide horizontal canvas about3:1, lockup centered, transparent padding on all sides. Crisp logo-quality geometry and typography, no other words or graphics, no tag line, no glow, no extrusion, no drop shadow. All background genuinely transparent. Match the reference's canonical app C rather than inventing a different mark. Use reference1 for the icon, not an invented or alternate C. Make the exact word ClientOS sharp and readable."
+    },
+    {
+      "id": "asset_08",
+      "output": "foregrounds/home-product-preview.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Home concept screen",
+        "Approved ClientOS C symbol generated for this pack"
+      ],
+      "prompt": "Reference1 is the homepage screen to extract the marketing preview from. Reference2 is the approved C brand symbol; use that same small C in the preview header, replacing the homepage's alternate diamond mark. Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Isolate and recreate ONLY the complete rounded dark product-preview panel in the upper-right hero of the supplied homepage. It is a single foreground marketing illustration. Preserve the front-facing rectangular wide proportions, thin forest/emerald border, clean dark panel and subtle shallow shadow. Inside, retain a neat small ClientOS header and tabs Workspace / Prospects / Agents / Deals, left prospect list of five fictional firms, middle Agent activity cards Prospect Finder / Outreach Agent / Deal Agent, and right approval tile with exact central heading \"12 drafts ready for review\" and button \"Review drafts\". Legible refined UI typography. Keep panel content as believable demo data and don't add performance promises. Remove the entire surrounding webpage: no outside headline, navigation, footer, industry cards or backdrop. Outside the single rounded panel and its subtle shadow must be genuinely transparent. No device or browser frame. The panel itself stays opaque dark forest."
+    },
+    {
+      "id": "asset_09",
+      "output": "catalog/catalog-document-stack.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Catalog concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Isolate and recreate ONLY the cream/sage stacked paper document object in the upper-left catalog card labelled Document extraction service. Single centered 3D editorial object, square canvas: three softly thick overlapping paper sheets at a slight angle, front sheet with a folded top-right corner and a few simple embossed horizontal lines without readable text, muted warm-ivory and sage material, soft studio illumination from upper-left, restrained shading matching the reference. Keep object about65percent of canvas with comfortable transparent space. Genuine transparent alpha outside the paper object; subtle semitransparent contact shadow only. No card, no badge, no label, no UI, no floor, no unrelated objects, no typography."
+    },
+    {
+      "id": "asset_10",
+      "output": "catalog/catalog-laptop.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Catalog concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Isolate and recreate ONLY the small open laptop object in the Automation retainer catalog card. One elegant unbranded graphite/sage laptop in the same three-quarter front view as the reference, open approximately110degrees, matte blank dark screen, clean thin light-sage base, small subtle trackpad, minimalist keyboard detailing, rounded precision edges. Soft studio light from upper-left, subdued editorial 3D rendering, slightly elevated view. Square canvas, object about70percent width, fully visible with transparent margins. Genuine transparent background, soft semitransparent contact shadow only. No screen UI, no text, no card frame, no badge, no desk or setting, no extra objects."
+    },
+    {
+      "id": "asset_11",
+      "output": "catalog/catalog-desk-organizer.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Catalog concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Isolate and recreate ONLY the desk organizer set shown in the Wholesale desk accessories catalog card. One coherent unbranded sage/stone desk organizer in the same three-quarter view: a small front rectangular catch-all tray, an upright left pen cup containing two slim pens, and two stepped taller paper/phone compartments at the back-right. Precise simple geometric construction, matte muted sage-beige material, delicate rims, soft high-end studio lighting from upper-left. Center on a square canvas, fully visible with about20percent transparent padding, one integrated product arrangement. Genuine transparent alpha, subtle soft semitransparent shadow only. No desk, floor, backdrop, packaging, labels, text, card or UI. Match the reference's understated palette."
+    },
+    {
+      "id": "asset_12",
+      "output": "catalog/catalog-shipping-container.png",
+      "transparent_background": true,
+      "reference_roles": [
+        "Catalog concept screen"
+      ],
+      "prompt": "Use case: background-extraction. Create ONE standalone reusable website image asset derived from the supplied ClientOS screen reference. Match its premium dark-emerald design language and restrained lighting. This is an asset extraction/recreation task, NOT another webpage mockup. Remove all unrelated interface, page text, frames and presentation borders. Crisp edges, production-quality detail, no watermark or captions. Palette: near-black #0B0F0E, forest #12372A and #436850, emerald #5BE3A1, sage #ADBC9F, off-white #F2F7F4. Preserve the actual visual motif seen in the reference rather than inventing a new illustration. Isolate and recreate ONLY the small shipping container shown in the Import sourcing support catalog card. One unbranded closed ISO-style cargo container, muted sage/stone-gray matte metal, same compact three-quarter elevated angle with long corrugated side visible on the left and closed end/door structure at right, fine ridges, corner posts and subtle latch detail. Premium clean simplified 3D editorial object rather than a weathered documentary photograph. Soft upper-left studio illumination and restrained shadows. Center in square canvas with ample transparent margin, entire container visible, no readable text or logos. Genuine transparent alpha background, semitransparent soft ground shadow only, no floor, landscape, trucks, ships, frame, badge or UI."
+    }
+  ]
+}
