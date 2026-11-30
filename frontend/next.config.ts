@@ -1,8 +1,14 @@
 import type { NextConfig } from "next";
+
+const judgingOnly = process.env.CLIENTOS_JUDGING_ONLY === "true";
 const config: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  async redirects() {
+    return judgingOnly ? [{ source: "/", destination: "/agent-a-thon", permanent: false }] : [];
+  },
   async rewrites() {
+    if (judgingOnly) return [];
     return [
       {
         source: "/api/:path*",
