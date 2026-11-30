@@ -156,6 +156,7 @@ export default function AppShell({ segments }: { segments: string[] }) {
   const demo = Boolean(
     user.demo || user.email?.endsWith("@demo.clientos.invalid"),
   );
+  const ssiDemo = demo && user.email?.startsWith("ssi-");
   const workspaceName =
     user.workspace_name || user.workspace?.name || "My workspace";
   const navItems = navigation.flatMap((g) => g.items);
@@ -234,9 +235,9 @@ export default function AppShell({ segments }: { segments: string[] }) {
               ? "Demo workspace · Sample data"
               : `${user.role || "Member"} · Workspace access`}
           </small>
-          <div className="usage-track">
+          {!ssiDemo && <div className="usage-track">
             <span style={{ width: demo ? "65%" : "0%" }} />
-          </div>
+          </div>}
         </div>
       </aside>
       <div className="workspace-main">
@@ -295,8 +296,11 @@ export default function AppShell({ segments }: { segments: string[] }) {
           </Link>
         </header>
         <main className="app-content" id="main-content">
+          {ssiDemo && section === "leads" && !segments[1] && (
+            <Link className="btn btn-primary" href="/app/workflows">Open SSI prospecting workflow →</Link>
+          )}
           <div>
-            {section === "mission-control" ? (
+            {section === "mission-control" && !ssiDemo ? (
               <MissionControl />
             ) : canRenderSection(section) ? (
               <Sections

@@ -9,6 +9,7 @@ from sqlalchemy import select
 
 from .models import Record, now
 from .records import get_record, serialize, validate_document
+from .ssi_prospecting import WORKFLOW_KEY, discover
 from .schemas import Approval, Run, StrictModel, Task
 from .security import Actor, DB, audit, digest, require_role
 
@@ -80,6 +81,25 @@ async def run_workflow(workflow_id: str, user: Actor, db: DB, payload: WorkflowR
                        Record.kind == "runs", Record.unique_key == unique_key))).scalar_one_or_none()
         if existing:
             return serialize(existing)
+    if workflow.unique_key == WORKFLOW_KEY:
+        processed, output = await discover(db, user)
+    else:
+        processed, output = await execute_steps(workflow, payload, user, db)
+    document = Run(name=workflow.name, workflow_id=workflow.id, processed=processed,
+                   duration_ms=int((time.monotonic()-started)*1000), output=output).model_dump(mode="json")
+    run = Record(workspace_id=user.workspace_id, kind="runs", name=document["name"],
+                 status="Completed", data=document, unique_key=unique_key)
+    db.add(run)
+    workflow.data = {**workflow.data, "last_run":now().isoformat()}
+    workflow.version += 1
+    await db.flush()
+    audit(db, user, "workflow.completed", run.id, workflow_id=workflow.id, processed=processed)
+    await db.commit()
+    return serialize(run)
+
+
+async def execute_steps(workflow, payload, user, db):
+    workflow_id = workflow.id
     conditions = [Record.workspace_id == user.workspace_id, Record.kind == "leads",
                   Record.status.not_in(["Suppressed", "Won", "Lost"])]
     if payload.lead_ids:
@@ -121,14 +141,4 @@ async def run_workflow(workflow_id: str, user: Actor, db: DB, payload: WorkflowR
                               status=document["status"], data=document, unique_key=key))
         lead.data, lead.status, lead.version = data, data["status"], lead.version + 1
     output = f"Evaluated {changed} leads; created {tasks_created} follow-up tasks and {reviews_created} reviews. No external messages were sent."
-    document = Run(name=workflow.name, workflow_id=workflow.id, processed=len(leads),
-                   duration_ms=int((time.monotonic()-started)*1000), output=output).model_dump(mode="json")
-    run = Record(workspace_id=user.workspace_id, kind="runs", name=document["name"],
-                 status="Completed", data=document, unique_key=unique_key)
-    db.add(run)
-    workflow.data = {**workflow.data, "last_run":now().isoformat()}
-    workflow.version += 1
-    await db.flush()
-    audit(db, user, "workflow.completed", run.id, workflow_id=workflow.id, processed=len(leads))
-    await db.commit()
-    return serialize(run)
+    return len(leads), output

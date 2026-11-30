@@ -471,3 +471,29 @@ async def test_ssi_demo_seeds_private_target_accounts_and_reuses_session(client,
         other = (await visitor.post("/api/v1/auth/ssi-demo")).json()["user"]
         assert other["workspace"]["id"] != user["workspace"]["id"]
         assert (await visitor.get(f"/api/v1/leads/{leads[0]['id']}")).status_code == 404
+
+
+async def test_ssi_discovery_records_verified_sources_without_duplicate_leads(client, monkeypatch):
+    from app import ssi_prospecting
+    async def board(_, name):
+        if name == "affirm":
+            raise ValueError("Source unavailable")
+        if name == "samsara":
+            return []
+        return [("123", "Data Engineer", "United States", "https://example.com/jobs/123",
+                 "Data & Analytics", "data-analytics")]
+    monkeypatch.setattr(ssi_prospecting, "read_board", board)
+    auth = (await client.post("/api/v1/auth/ssi-demo")).json()
+    client.headers["X-CSRF-Token"] = auth["csrf_token"]
+    workflow = (await client.get("/api/v1/workflows")).json()["items"][0]
+    for i in range(2):
+        result = await client.post(f"/api/v1/workflows/{workflow['id']}/run", json={})
+        assert result.status_code == 201, result.text
+        assert f"Added {1-i} leads" in result.json()["output"]
+        assert "Unavailable boards: Affirm" in result.json()["output"]
+    rows = (await client.get("/api/v1/leads")).json()["items"]
+    saved = [r for r in rows if r["source"] == "https://example.com/jobs/123"]
+    assert len(saved) == 1 and saved[0]["employer_evidence"]["location"] == "United States"
+    update = await client.patch("/api/v1/leads/" + saved[0]["id"],
+                                headers={"If-Match": str(saved[0]["version"])}, json={"notes": "Reviewed"})
+    assert update.status_code == 200 and update.json()["employer_evidence"]["service"] == "Data & Analytics"

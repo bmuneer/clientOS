@@ -200,6 +200,9 @@ async def ssi_demo(request: Request, response: Response, db: DB):
                 raise
         else:
             if visitor.email.startswith("ssi-") and visitor.email.endswith("@demo.clientos.invalid"):
+                from .ssi_prospecting import install_ssi_workflow
+                await install_ssi_workflow(db, visitor.workspace_id)
+                await db.commit()
                 return {"user": await user_payload(visitor, db)}
     await rate_limit(db, request, "ssi-demo", limit=60)
     from .ssi_demo import create_ssi_workspace

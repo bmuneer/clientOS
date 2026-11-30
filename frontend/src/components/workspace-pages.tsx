@@ -56,6 +56,10 @@ export default function WorkspacePages({
   segments: string[];
   user: any;
 }) {
+  if (user.demo && user.email?.startsWith("ssi-") && ["discovery", "mission-control"].includes(section))
+    return <Workflows />;
+  if (user.demo && user.email?.startsWith("ssi-") && section === "catalog" && !segments[1])
+    return <SsiServices />;
   if (!section) return <Overview user={user} />;
   if (section === "agents")
     return segments[1] ? (
@@ -843,7 +847,7 @@ function RecordLibrary({ resource }: { resource: string }) {
               </th>
               <th>{isRuns ? "Processed" : isOpp ? "Value" : "Contact"}</th>
               <th>Status</th>
-              <th>{isRuns ? "Duration" : isOpp ? "Owner" : "Fit score"}</th>
+              <th>{isRuns ? "Duration" : isOpp ? "Owner" : "Service fit / score"}</th>
               <th>{isRuns ? "Created" : "Source"}</th>
               <th />
             </tr>
@@ -878,13 +882,13 @@ function RecordLibrary({ resource }: { resource: string }) {
                   ) : isOpp ? (
                     r.owner || "Unassigned"
                   ) : (
-                    <Badge>{r.score || 0} / 100</Badge>
+                    <Badge>{r.employer_evidence?.service || (r.score ? `${r.score} / 100` : "Unscored")}</Badge>
                   )}
                 </td>
                 <td>
                   {isRuns
                     ? new Date(r.created_at).toLocaleDateString()
-                    : r.source || "Manual"}
+                    : /^https:\/\//.test(r.source || "") ? <a href={r.source} target="_blank" rel="noreferrer">Source ↗</a> : r.source || "Manual"}
                 </td>
                 <td>
                   <Link
@@ -1142,6 +1146,15 @@ function RecordDetail({ resource, id }: { resource: string; id: string }) {
                       </div>
                     ))}
                 </dl>
+                {item.employer_evidence && <section>
+                  <h3>Last verified employer posting</h3>
+                  <p>{item.employer_evidence.title} · {item.employer_evidence.location}</p>
+                  <p>Checked {item.employer_evidence.checked}. Potential SSI fit: <a href={item.employer_evidence.service_url}
+                    target="_blank" rel="noreferrer">{item.employer_evidence.service}</a>.</p>
+                </section>}
+                {resource === "leads" && /^https:\/\//.test(item.source || "") && (
+                  <a className="btn btn-secondary" href={item.source} target="_blank" rel="noreferrer">Open employer source ↗</a>
+                )}
                 {item.notes && (
                   <>
                     <h3 style={{ marginTop: 28 }}>Notes</h3>
@@ -1713,6 +1726,24 @@ function CampaignDetail({ id, mode }: { id: string; mode?: string }) {
     </>
   );
 }
+function SsiServices() {
+  const records = useRecords("workflows");
+  const workflow = records.items.find((w) => w.research_stages);
+  return <>
+    <PageHeader title="SSI services" description="Published capabilities used to match U.S. hiring signals." />
+    <ErrorNotice error={records.error} onRetry={records.reload} />
+    {workflow && <section className="panel panel-content">
+      <ServiceSources sources={workflow.service_sources} />
+      <Link className="btn btn-primary" href={"/app/workflows/" + workflow.id}>Find U.S. prospects</Link>
+    </section>}
+  </>;
+}
+
+function ServiceSources({ sources }: { sources: { name: string; url: string }[] }) {
+  return <ul>{sources.map(source =>
+    <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.name} ↗</a></li>)}</ul>;
+}
+
 function Catalog() {
   const [tab, setTab] = useState("All offerings"),
     [q, setQ] = useState(""),
@@ -2158,7 +2189,7 @@ function Workflows({ id }: { id?: string }) {
         body: JSON.stringify({ lead_ids: ids }),
       });
       setNotice(
-        `Run ${r.status || "completed"}. Open run history for the recorded results.`,
+        r.output || `Run ${r.status || "completed"}. Open run history for the recorded results.`,
       );
       retryKey.current = "";
       setItem(await api("/workflows/" + id));
@@ -2170,6 +2201,30 @@ function Workflows({ id }: { id?: string }) {
       setBusy(false);
     }
   };
+  if (item?.research_stages)
+    return <>
+      <PageHeader title={item.name} description={item.description}>
+        <Button onClick={run} disabled={busy || item.status !== "Active"}>
+          {busy ? "Checking employer boards…" : "Find U.S. leads"}
+        </Button>
+      </PageHeader>
+      <ErrorNotice error={failure} />
+      {notice && <p role="status" className="notice">{notice}</p>}
+      <section className="panel panel-content">
+        <h2>SSI services</h2>
+        <ServiceSources sources={item.service_sources} />
+        <h2>Research workflow</h2>
+        <ol>{item.research_stages.map((stage: string) => <li key={stage}>{stage}</li>)}</ol>
+        <p>Each run checks public employer listings and saves one matching opening per service per employer.
+          A title match is a reason to investigate. Confirm vendor interest directly before treating it as a sales opportunity.</p>
+        <div className="form-actions">
+          <Link className="btn btn-secondary" href="/app/leads">Review leads</Link>
+          <Link className="btn btn-secondary" href="/app/tasks">Research tasks</Link>
+          <Link className="btn btn-secondary" href="/app/knowledge">SSI service sources</Link>
+          <Link className="btn btn-secondary" href="/app/runs">Run history</Link>
+        </div>
+      </section>
+    </>;
   if (id)
     return (
       <>

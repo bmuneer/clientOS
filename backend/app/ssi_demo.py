@@ -1,4 +1,5 @@
 """Create an isolated sales workspace for a visitor exploring SSI's U.S. market."""
+from .ssi_prospecting import install_ssi_workflow
 from .models import Record, User, Workspace, now, uid
 from .schemas import Knowledge, Lead, Onboarding, OnboardingValues, Task, WorkspaceSettings
 
@@ -33,11 +34,12 @@ async def create_ssi_workspace(db, password_hash):
     add("knowledge", Knowledge(name="SSI services and U.S. target profile", type="Website",
                                url=profile.website, content=f"{COMPANY}. {offer} Target market: {target}"))
     for company, title, url, fit in TARGETS:
-        add("leads", Lead(name=f"{company} engineering team", company=company, industry="Technology",
+        add("leads", Lead(name=title, title=title, company=company, industry="Technology",
                           country="United States", source=url, owner=admin.name, tags=["U.S. target", fit],
-                          notes=f'Research starting point: “{title}”. Recheck this employer posting for availability. '
+                          notes=f'Employer posting observed on November 30, 2026: “{title}”. Recheck this employer posting for availability. '
                                 f'SSI service fit: {fit}. Vendor interest and contact details are unverified. {url}'))
         add("tasks", Task(name=f"Review {company} hiring signal", company=company, owner=admin.name,
                           due_date=now(), description=f"Check {url} and research the appropriate engineering team."))
     await db.flush()
+    await install_ssi_workflow(db, workspace.id)
     return admin

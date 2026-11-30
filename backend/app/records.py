@@ -42,7 +42,11 @@ def current_blockers(record: Record, workspace: Workspace) -> list[str]:
 
 
 def serialize(record: Record) -> dict:
-    return {**{k: v for k, v in record.data.items() if not k.startswith("_")},
+    from .ssi_prospecting import WORKFLOW_KEY, STAGES, SERVICES, SERVICE_SITE
+    managed = {"research_stages": STAGES, "service_sources": [{"name": n, "url": SERVICE_SITE + p} for n, p, _ in SERVICES]} if record.kind == "workflows" and record.unique_key == WORKFLOW_KEY else {}
+    if record.kind == "leads" and "_employer_evidence" in record.data:
+        managed["employer_evidence"] = record.data["_employer_evidence"]
+    return {**managed, **{k: v for k, v in record.data.items() if not k.startswith("_")},
             "id": record.id, "name": record.name, "status": record.status, "version": record.version,
             "created_at": utc_iso(record.created_at), "updated_at": utc_iso(record.updated_at)}
 
