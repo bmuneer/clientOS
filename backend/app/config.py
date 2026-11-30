@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     )
     app_env: str = "development"
     database_url: str = "sqlite+aiosqlite:///./clientos.db"
+    public_ssi_demo: bool = False
     demo_mode: bool = False
     local_demo_password: str = ""
     cookie_secure: bool = False

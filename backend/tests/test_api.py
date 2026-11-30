@@ -451,3 +451,23 @@ async def test_approval_requires_content_and_resolved_placeholders(owner):
         approval = (await owner.post("/api/v1/approvals", json={"name":"Incomplete", "type":"Proposal", "content":content})).json()
         result = await owner.post(f"/api/v1/approvals/{approval['id']}/review", json={"decision":"Approved", "expected_version":1})
         assert result.status_code == 409
+
+
+async def test_ssi_demo_seeds_private_target_accounts_and_reuses_session(client, monkeypatch):
+    from app.security import settings
+    monkeypatch.setattr(settings, "demo_mode", False)
+    monkeypatch.setattr(settings, "public_ssi_demo", True)
+    response = await client.post("/api/v1/auth/ssi-demo")
+    assert response.status_code == 201
+    user = response.json()["user"]
+    assert user["role"] == "owner"
+    assert user["workspace"]["name"] == "Strategic Systems International"
+    leads = (await client.get("/api/v1/leads")).json()["items"]
+    assert {lead["company"] for lead in leads} == {"Figma", "Affirm", "Samsara"}
+    assert all(lead["country"] == "United States" and not lead["consent"] for lead in leads)
+    client.headers["X-CSRF-Token"] = response.json()["csrf_token"]
+    assert (await client.post("/api/v1/auth/ssi-demo")).json()["user"]["id"] == user["id"]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as visitor:
+        other = (await visitor.post("/api/v1/auth/ssi-demo")).json()["user"]
+        assert other["workspace"]["id"] != user["workspace"]["id"]
+        assert (await visitor.get(f"/api/v1/leads/{leads[0]['id']}")).status_code == 404

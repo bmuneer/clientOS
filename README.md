@@ -13,7 +13,7 @@ python3 scripts/setup_env.py
 docker compose up --build -d --wait
 ```
 
-Open **http://localhost:8080**. Select **Explore sample workspace** on the sign-in page to create an isolated demo with fictional data, or register a new empty workspace. Explore sample workspace creates an isolated workspace each time. On localhost, the sign-in form also prefills an optional persistent sample account (`demo@clientos.example.com`) using `LOCAL_DEMO_PASSWORD`. This local sample workspace retains your edits across sign-ins. Autofill does not submit the form. The account and existing sessions are rejected outside local development/demo mode; production overrides clear the password setting. Local demo mode is explicitly enabled in `.env.example` and rejected by production mode.
+Open **http://localhost:8080**. Select **Open SSI demo workspace** on the sign-in page to explore U.S. target companies in an isolated SSI workspace, or register a new empty workspace. The SSI demo reopens the same workspace during an active demo session. On localhost, the sign-in form also prefills an optional persistent sample account (`demo@clientos.example.com`) using `LOCAL_DEMO_PASSWORD`. This local sample workspace retains your edits across sign-ins. Autofill does not submit the form. The account and existing sessions are rejected outside local development/demo mode; production overrides clear the password setting. Local demo mode is explicitly enabled in `.env.example` and rejected by production mode.
 
 `setup_env.py` generates a random PostgreSQL password, writes `.env` with mode 0600, and does not overwrite an existing file. Never commit `.env`.
 

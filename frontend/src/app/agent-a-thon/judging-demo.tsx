@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import SsiDemoButton from "../../components/ssi-demo-button";
 import Image from "next/image";
 import { type JudgeRun, type Prospect } from "../../lib/judging-scenarios";
 import styles from "./judging.module.css";
 
-export function JudgingDemo({ prospects, unavailable }: { prospects: Prospect[]; unavailable: string[] }) {
+export function JudgingDemo({ prospects, unavailable, workspaceDemo }: { prospects: Prospect[]; unavailable: string[]; workspaceDemo: boolean }) {
   const [selectedId, setSelectedId] = useState<Prospect["id"]>(prospects[0]?.id ?? "");
   const [run, setRun] = useState<JudgeRun | null>(null);
   const [busy, setBusy] = useState(false);
@@ -38,7 +39,7 @@ export function JudgingDemo({ prospects, unavailable }: { prospects: Prospect[];
           <Image src="/assets/brand/clientos-symbol.png" alt="" width={32} height={32} unoptimized />
           <span>ClientOS</span>
         </div>
-        <span>SSI Agent-A-Thon</span>
+        {workspaceDemo && <SsiDemoButton className={styles.start}>Open SSI demo workspace</SsiDemoButton>}
       </header>
       <section className={styles.hero}>
         <h1>U.S. sales prospects for SSI</h1>

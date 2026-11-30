@@ -185,3 +185,23 @@ async def demo(request: Request, response: Response, db: DB):
     await db.flush()
     await seed_workspace(db, workspace, user)
     return await create_session(user, db, response)
+
+
+@router.post("/ssi-demo", status_code=201)
+async def ssi_demo(request: Request, response: Response, db: DB):
+    if not (settings.public_ssi_demo or settings.demo_mode):
+        raise HTTPException(404, "SSI demo is unavailable")
+    verify_origin(request)
+    if request.cookies.get("clientos_session"):
+        try:
+            visitor = await current_user(request, db)
+        except HTTPException as exc:
+            if exc.status_code != 401:
+                raise
+        else:
+            if visitor.email.startswith("ssi-") and visitor.email.endswith("@demo.clientos.invalid"):
+                return {"user": await user_payload(visitor, db)}
+    await rate_limit(db, request, "ssi-demo", limit=60)
+    from .ssi_demo import create_ssi_workspace
+    visitor = await create_ssi_workspace(db, DUMMY_HASH)
+    return await create_session(visitor, db, response)

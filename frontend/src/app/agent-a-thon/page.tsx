@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 
 export default async function JudgingPage() {
   const result = await discoverProspects();
-  return <JudgingDemo {...result} />;
+  return <JudgingDemo workspaceDemo={process.env.CLIENTOS_JUDGING_ONLY !== "true"} {...result} />;
 }

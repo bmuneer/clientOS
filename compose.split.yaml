@@ -7,6 +7,8 @@ services:
   migrate:
     image: clientos-api:production
   api:
+    environment:
+      PUBLIC_SSI_DEMO: "true"
     image: clientos-api:production
     deploy: {resources: {limits: {memory: 256M}}}
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--no-access-log"]

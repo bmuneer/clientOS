@@ -4,6 +4,7 @@ import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import "./public-site.css";
+import SsiDemoButton from "./ssi-demo-button";
 
 type AuthResult = { csrf_token?: string };
 type PublicCapabilities = {
@@ -211,33 +212,13 @@ function errorMessage(error: unknown) {
 export default function PublicSite({ segments }: { segments: string[] }) {
   const route = segments[0] || "home";
   const [menu, setMenu] = useState(false);
-  const [demoError, setDemoError] = useState("");
-  const [demoBusy, setDemoBusy] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const capabilities = usePublicCapabilities();
-  function openDemo() {
-    if (capabilities?.demo_enabled === false) window.location.assign("/agent-a-thon");
-    else dialog.current?.showModal();
-  }
-
-  async function enterDemo() {
-    setDemoBusy(true);
-    setDemoError("");
-    try {
-      await api<AuthResult>("/auth/demo", { method: "POST" });
-      window.location.href = "/app";
-    } catch (e) {
-      setDemoError(errorMessage(e));
-      setDemoBusy(false);
-    }
-  }
   if (["sign-in", "sign-up", "reset-password", "verify-email"].includes(route))
     return <AuthPage route={route} />;
   if (route === "onboarding") return <Onboarding />;
   let content: ReactNode;
   switch (route) {
     case "home":
-      content = <Home openDemo={openDemo} />;
+      content = <Home />;
       break;
     case "product":
       content = <Product />;
@@ -246,7 +227,6 @@ export default function PublicSite({ segments }: { segments: string[] }) {
       content = (
         <Solutions
           slug={segments[1]}
-          openDemo={openDemo}
         />
       );
       break;
@@ -387,51 +367,12 @@ export default function PublicSite({ segments }: { segments: string[] }) {
           </div>
         </div>
       </footer>
-      <dialog
-        className="public-demo-dialog"
-        ref={dialog}
-        aria-labelledby="public-demo-title"
-      >
-        <div className="public-dialog-head">
-          <div>
-            <span className="public-eyebrow">EXPLORE CLIENTOS</span>
-            <h2 id="public-demo-title">Your next workspace, in focus.</h2>
-          </div>
-          <button
-            className="public-close"
-            aria-label="Close demo"
-            onClick={() => dialog.current?.close()}
-          >
-            ×
-          </button>
-        </div>
-        <img
-          src="/assets/foregrounds/home-product-preview.png"
-          alt="Illustrative ClientOS workspace with prospects, agent activity, and drafts for review"
-        />
-        <p>
-          This sample workspace uses fictional companies and illustrative
-          metrics. No external messages are sent.
-        </p>
-        <ErrorNotice message={demoError} />
-        <button
-          onClick={capabilities?.demo_enabled === false ? openDemo : enterDemo}
-          disabled={demoBusy}
-          className="public-button public-primary"
-        >
-          {capabilities?.demo_enabled === false
-            ? "Explore live U.S. prospects"
-            : demoBusy
-              ? "Opening sample workspace…"
-              : "Open interactive demo"}
-          <Arrow />
-        </button>
-      </dialog>
+
     </div>
   );
 }
 
-function Home({ openDemo }: { openDemo: () => void }) {
+function Home() {
   return (
     <>
       <section className="public-hero">
@@ -457,12 +398,9 @@ function Home({ openDemo }: { openDemo: () => void }) {
               <Link className="public-button public-primary" href="/sign-up">
                 Get started <span>→</span>
               </Link>
-              <button
-                className="public-button public-secondary"
-                onClick={openDemo}
-              >
-                <Icon name="play" /> Explore demo
-              </button>
+              <SsiDemoButton className="public-button public-secondary">
+                <Icon name="play" /> Explore SSI demo
+              </SsiDemoButton>
             </div>
             <div className="public-hero-notes">
               <span>
@@ -483,16 +421,15 @@ function Home({ openDemo }: { openDemo: () => void }) {
                 <b>Your next opportunity.</b>
               </span>
             </div>
-            <button
+            <SsiDemoButton
               className="public-preview-button"
-              onClick={openDemo}
-              aria-label="Explore the sample ClientOS workspace"
+              label="Open SSI demo workspace"
             >
               <img
                 src="/assets/foregrounds/home-product-preview.png"
                 alt="Illustrative ClientOS workspace showing prospects, AI agent activity and drafts ready for review"
               />
-            </button>
+            </SsiDemoButton>
             <div className="public-preview-caption">
               <i /> PRODUCT PREVIEW · SAMPLE DATA
             </div>
@@ -814,10 +751,8 @@ function PageHero({
 }
 function Solutions({
   slug,
-  openDemo,
 }: {
   slug?: string;
-  openDemo: () => void;
 }) {
   const item = industries.find(
     (industry) => industry.slug === (slug || "software"),
@@ -888,16 +823,16 @@ function Solutions({
       <section className="public-section public-container">
         <div className="public-sample-card">
           <div>
-            <span className="public-pill">Fictional sample</span>
+            <span className="public-pill">SSI demo</span>
             <h3>From a promising lead to a reviewed proposal.</h3>
             <p>
               Explore how research, qualification, and offers come together in a
               shared workspace.
             </p>
           </div>
-          <button className="public-button public-secondary" onClick={openDemo}>
+          <SsiDemoButton className="public-button public-secondary">
             Open example <span>→</span>
-          </button>
+          </SsiDemoButton>
         </div>
       </section>
     </>
@@ -1610,17 +1545,6 @@ function AuthPage({ route }: { route: string }) {
       setBusy(false);
     }
   }
-  async function demo() {
-    setBusy(true);
-    setError("");
-    try {
-      await api<AuthResult>("/auth/demo", { method: "POST" });
-      window.location.href = "/app";
-    } catch (e) {
-      setError(errorMessage(e));
-      setBusy(false);
-    }
-  }
   return (
     <div className={`public-site auth-page ${signup ? "auth-signup" : ""}`}>
       <aside className="auth-art">
@@ -1883,18 +1807,9 @@ function AuthPage({ route }: { route: string }) {
               <div className="auth-divider">
                 <span>or take a look around</span>
               </div>
-              {capabilities?.demo_enabled === false ? (
-                <Link href="/agent-a-thon" className="public-button public-secondary public-full">
-                  Explore live U.S. prospects
-                </Link>
-              ) : (
-                <>
-                  <button disabled={busy} className="public-button public-secondary public-full" onClick={demo}>
-                    <Icon name="play" /> Explore the sample workspace
-                  </button>
-                  <p className="public-form-footnote">Fictional sample data.</p>
-                </>
-              )}
+              <SsiDemoButton className="public-button public-secondary public-full">
+                <Icon name="play" /> Open SSI demo workspace
+              </SsiDemoButton>
             </>
           )}
         </div>
